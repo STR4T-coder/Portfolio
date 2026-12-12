@@ -1,4 +1,5 @@
 export const siteConfig = {
+  motion: { pause: 'Pause animations', resume: 'Resume animations' },
   name: "Mayne Russel A. Marasigan",
   displayName: "Mayne Russel",
   lastName: "Marasigan",

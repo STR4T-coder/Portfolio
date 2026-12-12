@@ -1,0 +1,40 @@
+<div class="backdrop" aria-hidden="true">
+  <div class="marble"></div>
+  <div class="aurora"></div>
+  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="ribbon">
+        <stop stop-color="#9f76ff"/><stop offset=".28" stop-color="#b875ff" stop-opacity="0"/>
+        <stop offset=".72" stop-color="#596eff" stop-opacity="0"/><stop offset="1" stop-color="#72dfff"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#ribbon)" fill="none">
+      {Array.from({length: 38}, (_, i) => (
+        <path opacity={0.55-i/80} d={`M-60 ${90+i*9} C260 ${220-i*6} 210 ${540+i*3} 695 510 S1100 ${120-i*3} 1500 ${330+i*7}`}/>
+      ))}
+    </g>
+  </svg>
+</div>
+<style>
+  .backdrop { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; user-select:none; background:#06060a; }
+  .marble, .aurora { position:absolute; inset:-12%; }
+  .marble { background:url('../assets/marble.svg') center / 960px 960px; opacity:.16; }
+  .aurora { background:radial-gradient(ellipse at 18% 27%,#6435b02b,transparent 47%),radial-gradient(ellipse at 80% 70%,#25668f26,transparent 46%); }
+  .waves { position:absolute; width:100%; height:100%; opacity:.55; }
+  @media(max-width:760px){ .waves {opacity:.24} }
+  @media(prefers-reduced-motion:no-preference){
+    .marble { animation:flow 30s ease-in-out infinite alternate; }
+    .aurora { animation:glow 16s ease-in-out infinite alternate; }
+    .waves { animation:drift 14s ease-in-out infinite alternate; }
+    :global(body:has(#pause-waves:checked)) .backdrop > * { animation-play-state:paused; }
+    @keyframes flow {
+      from { transform:translate(-5%,3%) scale(1.02) }
+      to { transform:translate(5%,-4%) scale(1.12) }
+    }
+    @keyframes glow { from {transform:translate(-7%,6%)} to {transform:translate(7%,-6%)} }
+    @keyframes drift {
+      from { transform:scaleX(1.14) skewY(-3deg) translateY(-4%) }
+      to { transform:translate(4%,12%) scale(1.13,.9) skewY(4deg) }
+    }
+  }
+</style>

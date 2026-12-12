@@ -1,28 +1,17 @@
 ---
 import { siteConfig as profile } from '../config';
+import Frog from './Frog.astro';
 ---
 <section id="top" class="relative isolate overflow-hidden scroll-mt-20 px-5 py-20 text-center md:py-28">
-  <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" aria-label="Pause background, tool belt and wolf" />
-  <label for="pause-waves" class="absolute bottom-4 right-5 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/30 text-white/80 hover:bg-white/10 motion-reduce:hidden">
+  <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" />
+  <label for="pause-waves" class="absolute bottom-4 right-5 flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 text-xs text-white/90 hover:bg-white/10 motion-reduce:hidden">
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
       <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
       <path class="play" d="M4 1l10 7-10 7z"/>
     </svg>
+    <span class="pause">{profile.motion.pause}</span><span class="play">{profile.motion.resume}</span>
   </label>
-  <div class="aurora" aria-hidden="true"></div>
-  <svg class="waves" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="ribbon">
-        <stop stop-color="#9f76ff"/><stop offset=".36" stop-color="#b875ff" stop-opacity="0"/>
-        <stop offset=".64" stop-color="#596eff" stop-opacity="0"/><stop offset="1" stop-color="#72dfff"/>
-      </linearGradient>
-    </defs>
-    <g stroke="url(#ribbon)" fill="none" stroke-width="1">
-      {Array.from({length: 38}, (_, i) => (
-        <path opacity={0.75-i/60} d={`M-60 ${90+i*9} C260 ${220-i*6} 210 ${540+i*3} 695 510 S1100 ${120-i*3} 1500 ${330+i*7}`}/>
-      ))}
-    </g>
-  </svg>
+  <Frog />
   <p class="mx-auto flex w-fit items-center gap-3 rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs text-ink/85">
     <span class="size-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_#50ebac]"></span>{profile.availability}
   </p>
@@ -38,34 +27,15 @@ import { siteConfig as profile } from '../config';
   <a class="mt-5 inline-block text-sm text-violet-200 hover:underline" href={`mailto:${profile.social.email}`}>{profile.social.email}</a>
 </section>
 <style>
-  #top { background: radial-gradient(ellipse at 50% -8%, #522e9690, transparent 63%); }
-  #top::before {
-    content:''; position:absolute; inset:0; z-index:-1;
-    background:radial-gradient(#dbccff42 1px,transparent 1px) center / 23px 23px;
-    mask-image:linear-gradient(black, transparent 95%);
-  }
-  .waves, .aurora { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
-  .aurora { background:radial-gradient(ellipse 38% 50% at 14% 43%, #883cff40, transparent), radial-gradient(ellipse 35% 48% at 86% 53%, #288aff38, transparent); }
   #pause-waves:focus-visible + label { outline:2px solid var(--accent); outline-offset:3px; }
   #pause-waves:not(:checked) + label .play, #pause-waves:checked + label .pause { display:none; }
-  #pause-waves:checked ~ :is(.waves,.aurora) { animation-play-state:paused; }
+  #pause-waves:checked ~ h1, #pause-waves:checked ~ h1 span { animation-play-state:paused; }
+  #top:has(#pause-waves:checked)::after {transition:none}
   h1 span { color:transparent; background:linear-gradient(110deg,#e9caff,#ac92ff 40%,#83d7ff 70%,#e9caff); background-clip:text; background-size:150%; padding-right:.08em; }
-  @media(max-width: 760px){ .waves { opacity:.34; } }
   @media(prefers-reduced-motion:no-preference){
     #top::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1; background:radial-gradient(230px circle at var(--px,50%) var(--py,50%),#6de7ff2e,transparent); opacity:0; transition:opacity .4s; }
     #top[data-lit]:has(#pause-waves:not(:checked))::after { opacity:1; }
-    .waves { animation: drift 12s ease-in-out -3s infinite; }
-    .aurora { animation: glow 9s ease-in-out -4s infinite alternate; }
     h1 span { animation: shimmer 4s ease-out both; }
-    @keyframes drift {
-      0%,100% { transform:scaleX(1.14) skewY(-3deg) translateY(-4%); }
-      33% { transform:translate(4%,6%) scale(1.13,.82) skewY(4deg); }
-      67% { transform:translate(-4%,2%) scale(1.16,1.1) skewY(1deg); }
-    }
-    @keyframes glow {
-      from { transform:translate(-6%,8%) scale(1.2); }
-      to { transform:translate(6%,-8%) scale(1.2); }
-    }
     @keyframes shimmer { to {background-position:100% 0} }
   }
   @media(forced-colors: active){ h1 span { color: CanvasText; } }
@@ -74,7 +44,7 @@ import { siteConfig as profile } from '../config';
   const hero = document.querySelector<HTMLElement>('#top')!;
   const motion = matchMedia('(prefers-reduced-motion:no-preference)');
   hero.addEventListener('pointermove', e => {
-    if (!motion.matches || e.pointerType === 'touch') return;
+    if (!motion.matches || e.pointerType === 'touch' || hero.querySelector('#pause-waves:checked')) return;
     const box = hero.getBoundingClientRect();
     hero.style.setProperty('--px', `${e.clientX-box.left}px`);
     hero.style.setProperty('--py', `${e.clientY-box.top}px`);

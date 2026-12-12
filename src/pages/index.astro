@@ -1,5 +1,6 @@
 ---
 import Header from "../components/Header.astro";
+import Backdrop from "../components/Backdrop.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
@@ -8,7 +9,6 @@ import Leadership from "../components/Leadership.astro";
 import Footer from "../components/Footer.astro";
 import Tools from "../components/Tools.astro";
 import Activity from "../components/Activity.astro";
-import Wolf from "../components/Wolf.astro";
 import { siteConfig } from "../config";
 import "../styles/global.css";
 
@@ -44,7 +44,8 @@ const siteUrl = "https://str4t-coder.github.io/Portfolio/";
     />
     <title>{siteConfig.name} — {siteConfig.title}</title>
   </head>
-  <body>
+  <body class="isolate">
+    <Backdrop />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-paper"
@@ -62,6 +63,5 @@ const siteUrl = "https://str4t-coder.github.io/Portfolio/";
       <Leadership />
     </main>
     <Footer />
-    <Wolf />
   </body>
 </html>

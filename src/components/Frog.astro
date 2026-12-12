@@ -1,0 +1,122 @@
+---
+const palette = { x:'#08080c', b:'#33333c', s:'#202029', g:'#ffc356', o:'#f28b39', w:'#fffde8' };
+const sprite = [
+  '.......gg.......gg......',
+  '......gwxo.....gxwo.....',
+  '......owwoxxxxxowwo.....',
+  '.....xxooxbbbbxxoox.....',
+  '....xbbbbbxbbbxbbbbx....',
+  '...xbbbbbbbbbbbbbbbbx...',
+  '...xbbbbbxxxxxxxxbbbx...',
+  '...xbbbbxbbbbbbbbxbbx...',
+  '...xbbbxbbssssssbbxbx...',
+  '..xxbbbbbssssssssbbbxx..',
+  '.xsxxbbbxssssssssxbbxsx.',
+  'xsssxbbbbxxssssxxbbxsssx',
+  'xxxxxxxxxxxxxxxxxxxxxxxx',
+];
+---
+<div id="frog" aria-hidden="true">
+  <svg viewBox="0 0 100 72" fill="none" shape-rendering="crispEdges">
+    <path fill="#38384e" opacity=".5" d="M4 64h92v4H80v4H20v-4H4Z"/>
+    <g class="jumper">
+      <g transform="translate(0 12) scale(4)">
+        {Object.entries(palette).map(([key,fill]) => <path fill={fill} d={sprite.flatMap((row,y)=>[...row].map((pixel,x)=>pixel===key?`M${x} ${y}h1v1h-1z`:'')).join('')}/>)}
+      </g>
+    </g>
+    <path class="tongue" d="M52 38 L88 12" stroke="#ff759d" stroke-width="4"/>
+    <g class="fly">
+      <path fill="#c4eaff" d="M80 4h8v8h-8zM92 4h8v8h-8z"/>
+      <path fill="#202138" stroke="#e1e5ff" d="M84 12h12v4H84z"/>
+    </g>
+  </svg>
+</div>
+<style>
+  #frog {position:absolute;bottom:20px;left:20px;width:50px;pointer-events:none;user-select:none;z-index:-1;filter:drop-shadow(0 0 3px #aca7e866)}
+  #frog.tracking {position:fixed;inset:0 auto auto 0;will-change:transform}
+  #frog.left svg {transform:scaleX(-1)}
+  .tongue,.fly {opacity:0}
+  .tongue {transform-origin:52px 38px}
+  @media(prefers-reduced-motion:no-preference){
+    :global(#pause-waves:not(:checked)) ~ #frog:not(.moving) .fly {animation:buzz 4.8s linear infinite}
+    :global(#pause-waves:not(:checked)) ~ #frog:not(.moving) .tongue {animation:catch-fly 4.8s linear infinite}
+  }
+  @keyframes buzz {
+    0%,14% {opacity:0;transform:translate(-12px,14px)}
+    20%,36% {opacity:1;transform:translate(-6px,5px)}
+    28% {transform:translate(2px,12px)}
+    44% {transform:translate(-12px,-3px)}
+    51%,54% {opacity:1;transform:translate(0,0)}
+    58%,100% {opacity:0;transform:translate(-36px,26px)}
+  }
+  @keyframes catch-fly {
+    0%,51%,58%,100% {transform:scale(0);opacity:0}
+    52%,57% {opacity:1}
+    54% {transform:scale(1);opacity:1}
+  }
+</style>
+<script>
+  const frog = document.getElementById('frog')!;
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const pause = document.querySelector<HTMLInputElement>('#pause-waves')!;
+  const gap = 56;
+  const maxJump=145, flightMs=480, landingMs=240;
+  let x=0, y=0, tx=0, ty=0, frame=0, timer=0;
+  function hop() {
+    timer=0;
+    const dx=tx-x, dy=ty-y;
+    const distance=Math.hypot(dx,dy);
+    if (distance<6) {
+      frog.classList.remove('moving');
+      return;
+    }
+    if (Math.abs(dx)>3) frog.classList.toggle('left',dx<0);
+    // Commit to a landing point. Only steer again after touching down.
+    const scale=Math.min(1,maxJump/distance);
+    const height=Math.min(26,6+distance*.14);
+    const start=performance.now();
+    frog.classList.add('moving');
+    function fly(now:number) {
+      const t=Math.max(0,Math.min(1,(now-start)/flightMs));
+      const left=x+dx*scale*t;
+      const top=Math.max(4,y+dy*scale*t-4*height*t*(1-t));
+      frog.style.transform=`translate3d(${Math.round(left)}px,${Math.round(top)}px,0)`;
+      if (t<1) {
+        frame=requestAnimationFrame(fly);
+        return;
+      }
+      x=left; y=top; frame=0;
+      timer=window.setTimeout(hop,landingMs);
+    }
+    frame=requestAnimationFrame(fly);
+  }
+  function rest() {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    timer=0;
+    frame=0;
+    frog.classList.remove('tracking','moving','left');
+    frog.style.removeProperty('transform');
+  }
+  window.addEventListener('pointermove',e=>{
+    if (e.pointerType!=='mouse') return rest();
+    if (!enabled.matches || pause.checked) return;
+    const box=frog.getBoundingClientRect();
+    const maxX=document.documentElement.clientWidth-box.width-4;
+    const maxY=innerHeight-box.height-4;
+    const clamp=(n:number,max:number)=>Math.max(4,Math.min(n,max));
+    tx=clamp(e.clientX-box.width/2,maxX);
+    ty=clamp(e.clientY+gap>maxY?e.clientY-box.height-gap:e.clientY+gap,maxY);
+    if (!frog.classList.contains('tracking')) {
+      x=clamp(box.left,maxX);y=clamp(box.top,maxY);
+      frog.style.transform=`translate3d(${x}px,${y}px,0)`;
+      frog.classList.add('tracking');
+    }
+    if(!frame && !timer) hop();
+  });
+  document.documentElement.addEventListener('pointerleave',rest);
+  window.addEventListener('resize',rest);
+  window.addEventListener('blur',rest);
+  pause.addEventListener('change',rest);
+  enabled.addEventListener('change',rest);
+</script>
