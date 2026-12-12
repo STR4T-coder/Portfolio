@@ -1,0 +1,52 @@
+<div id="wolf" hidden aria-hidden="true">
+  <svg viewBox="0 0 104 64" fill="#040408" stroke="#b3a3e6" stroke-width="1.2" stroke-linejoin="round">
+    <g class="stride">
+      <path d="M39 34 29 49 25 60H15L19 56 22 44 24 32M60 34 75 54 81 56 82 60H72L54 40"/>
+    </g>
+    <path d="M30 27Q18 23 10 37L2 43Q18 48 30 35"/>
+    <path d="M22 40Q23 23 39 24L55 23 68 11 68 2 78 10 86 3 85 16 91 24 102 27 97 34 84 35 76 41 77 36 68 44 55 42 40 39 28 44Z"/>
+    <path fill="#373345" stroke="none" d="M31 28 55 25 67 15 61 25 67 23 55 32 56 28ZM71 7 77 13 73 17ZM76 31 85 31 73 37Z"/>
+    <path fill="#7dfbff" stroke="none" d="M79 21 87 23 84 26Z"/>
+    <g class="stride front">
+      <path d="M25 34 33 46 38 49 40 57 46 60H35L30 52 20 45 23 36M59 37 58 47 52 56 56 60H46L49 53 51 39"/>
+    </g>
+  </svg>
+</div>
+<style>
+  #wolf {position:fixed;top:0;left:0;width:68px;pointer-events:none;z-index:60;filter:drop-shadow(0 0 5px #a88aff80)}
+  #wolf.left svg {transform:scaleX(-1)}
+  .moving .stride {transform-origin:50% 60%;animation:trot .22s ease-in-out infinite alternate}
+  .moving .front {animation-direction:alternate-reverse}
+  @keyframes trot {from{transform:skewX(-17deg)}to{transform:skewX(17deg)}}
+  :global(body:has(#pause-waves:checked)) #wolf {display:none}
+  @media(pointer:coarse),(prefers-reduced-motion:reduce){#wolf{display:none}}
+</style>
+<script>
+  const wolf=document.getElementById('wolf')!;
+  const enabled=matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const pause=document.querySelector<HTMLInputElement>('#pause-waves')!;
+  let x=0,y=0,tx=0,ty=0,frame=0,last=0;
+  function follow(){
+    const dx=tx-x, dy=ty-y;
+    if (Math.abs(dx)>3) wolf.classList.toggle('left',dx<0);
+    x+=dx*.14; y+=dy*.14;
+    wolf.style.transform=`translate3d(${x}px,${y}px,0)`;
+    const moving=Math.hypot(dx,dy)>1;
+    wolf.classList.toggle('moving',moving);
+    frame=moving?requestAnimationFrame(follow):0;
+  }
+  function hide(){wolf.hidden=true;cancelAnimationFrame(frame);frame=0;}
+  window.addEventListener('pointermove',e=>{
+    if (!enabled.matches || pause.checked || e.pointerType!=='mouse') return;
+    tx=Math.max(0,Math.min(innerWidth-70,e.clientX-34));
+    ty=e.clientY>innerHeight-66?e.clientY-60:e.clientY+17;
+    if(wolf.hidden){x=tx;y=ty;wolf.hidden=false;}
+    if(Math.abs(e.clientX-last)>2)wolf.classList.toggle('left',e.clientX<last);
+    last=e.clientX;
+    if(!frame)frame=requestAnimationFrame(follow);
+  });
+  document.documentElement.addEventListener('pointerleave',hide);
+  window.addEventListener('blur',hide);
+  pause.addEventListener('change',hide);
+  enabled.addEventListener('change',hide);
+</script>

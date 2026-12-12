@@ -1,0 +1,41 @@
+---
+import { recent } from '../activity';
+import { siteConfig } from '../config';
+const { activity, social } = siteConfig;
+const rows = await recent(social.github).catch(()=>[]);
+---
+<section id="activity" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
+  <div class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-9">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-3xl font-bold tracking-tight">{activity.title}</h2>
+      <a href={social.github} class="text-violet-300 hover:underline">{activity.link}</a>
+    </div>
+    <ul>{(rows.length ? rows : activity.snapshot).map(row=><li><a href={`https://github.com/${row.repo}`}>{row.repo}</a><span>{row.label}</span><time>{row.date}</time></li>)}</ul>
+  </div>
+</section>
+<style is:global>
+  #activity li {display:grid;gap:.5rem;padding:1rem 0;border-top:1px solid #ffffff22;color:#c7c6da;font-size:.9rem}
+  #activity li a {color:white;font-weight:700;overflow-wrap:anywhere}
+  #activity li a:hover {color:var(--accent)}
+  #activity time {font-family:var(--font-mono);color:var(--accent)}
+  @media(min-width:768px){#activity li{grid-template-columns:1fr 1fr auto}}
+</style>
+<script>
+  import {recent} from '../activity';
+  const section = document.querySelector('#activity')!;
+  recent(section.querySelector('a')!.href).then(rows=>{
+    if (!rows.length) return;
+    section.querySelector('ul')!.replaceChildren(...rows.map(row=>{
+      const li=document.createElement('li');
+      const a=document.createElement('a');
+      a.href=`https://github.com/${row.repo}`;
+      a.textContent=row.repo;
+      const label=document.createElement('span');
+      label.textContent=row.label;
+      const date=document.createElement('time');
+      date.textContent=row.date;
+      li.append(a,label,date);
+      return li;
+    }));
+  }).catch(()=>{ /* Keep the build-time snapshot when offline. */ });
+</script>

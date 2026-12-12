@@ -2,7 +2,7 @@
 import { siteConfig as profile } from '../config';
 ---
 <section id="top" class="relative isolate overflow-hidden scroll-mt-20 px-5 py-20 text-center md:py-28">
-  <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" aria-label="Pause background animation" />
+  <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" aria-label="Pause background, tool belt and wolf" />
   <label for="pause-waves" class="absolute bottom-4 right-5 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/30 text-white/80 hover:bg-white/10 motion-reduce:hidden">
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
       <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
@@ -32,8 +32,10 @@ import { siteConfig as profile } from '../config';
   <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">{profile.intro}</p>
   <div class="mt-8 flex flex-wrap justify-center gap-3">
     <a href="#projects" class="btn-primary shadow-[0_0_32px_#9873ff55]">View projects ↓</a>
+    <a href={`${import.meta.env.BASE_URL}${profile.resume.file}`} download class="btn-secondary">{profile.resume.label}</a>
     <a href={profile.social.github} class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
+  <a class="mt-5 inline-block text-sm text-violet-200 hover:underline" href={`mailto:${profile.social.email}`}>{profile.social.email}</a>
 </section>
 <style>
   #top { background: radial-gradient(ellipse at 50% -8%, #522e9690, transparent 63%); }

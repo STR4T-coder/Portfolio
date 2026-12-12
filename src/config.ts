@@ -16,12 +16,23 @@ export const siteConfig = {
     "I currently serve as Vice President of the Developmental Integrated Group of Information Technology Students (DIGITS). My recent work has focused on offline-first tools, civic information, and small-team product delivery.",
   ],
   social: {
-    email: "",
+    email: "russelmarasigan6@gmail.com",
     linkedin: "",
     twitter: "",
     github: "https://github.com/STR4T-coder",
     facebook: "https://www.facebook.com/share/1H95Q7QRXB/",
     instagram: "https://www.instagram.com/xiell1_/",
+  },
+  resume: { file: 'Mayne-Marasigan-Resume.pdf', label: 'Download résumé ↓' },
+  belt: { label: 'Daily drivers', title: 'Tools I work with', tools: ['Astro','React','TypeScript','Tailwind CSS','Supabase','Cloudflare','Python','Docker','GitHub','PostgreSQL','Git'] },
+  activity: {
+    title: 'GitHub activity', link: 'View GitHub profile ↗',
+    snapshot: [
+      {repo:'STR4T-coder/BidLabs', date:'2026-11-22', label:'Made repository public'},
+      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Pull request'},
+      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Pushed code'},
+      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Reviewed a pull request'},
+    ],
   },
   skills: [
     {

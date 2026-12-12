@@ -1,0 +1,36 @@
+---
+import { siAstro, siReact, siTypescript, siTailwindcss, siSupabase, siCloudflare, siPython, siDocker, siGithub, siPostgresql, siGit } from 'simple-icons';
+import { siteConfig } from '../config';
+const icons = [siAstro, siReact, siTypescript, siTailwindcss, siSupabase, siCloudflare, siPython, siDocker, siGithub, siPostgresql, siGit];
+const { belt } = siteConfig;
+---
+<section class="mx-auto mb-12 flex max-w-6xl flex-col px-5 sm:px-8">
+  <div class="flex flex-col gap-4 rounded-3xl border border-violet-300/20 bg-linear-to-r from-white/5 to-indigo-400/20 p-3 sm:flex-row sm:items-center">
+    <div class="shrink-0 px-3 sm:border-r sm:border-white/20">
+      <p class="section-label">{belt.label}</p>
+      <h2 class="font-bold">{belt.title}</h2>
+    </div>
+    <div class="window min-w-0 overflow-hidden rounded-2xl bg-paper/80">
+      <div class="track flex w-max">
+        {[false,true].map(copy => <ul class="flex shrink-0 py-4" aria-hidden={copy}>
+          {belt.tools.map(name => {
+            const icon = icons.find(i=>i.title===name);
+            return <li class="flex items-center gap-3 border-r border-white/15 px-7 text-sm font-bold">
+              {icon && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill={['Astro','GitHub'].includes(name)?'white':`#${icon.hex}`}><path d={icon.path}/></svg>}{name}
+            </li>;
+          })}
+        </ul>)}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  @keyframes conveyor { to { transform:translateX(-50%); } }
+  @media(prefers-reduced-motion:no-preference) {
+    .track { animation:conveyor 34s linear infinite; }
+    .window:hover .track, :global(body:has(#pause-waves:checked)) .track { animation-play-state:paused; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .track { width:auto; } ul { flex-wrap:wrap; width:100%; gap:1rem 0; } ul[aria-hidden=true] { display:none; }
+  }
+</style>
