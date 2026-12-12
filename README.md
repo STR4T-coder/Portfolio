@@ -35,7 +35,7 @@ Edit `src/config.ts` for profile copy, local project overrides, and approved man
 
 ## Feature a project from GitHub
 
-Set the public repository's **About → Description** and **Website** (use a direct public HTTPS address), then pin it on your GitHub profile. Unpin to remove it from Featured Projects. Owned public repositories remain in the repository list. The profile README and portfolio itself are excluded from featured cards via `sync.skip`. Atenza uses `manual: true` and an approved simulation.
+Set the public repository's **About → Description** and **Website** (use a direct public HTTPS address), then pin it on your GitHub profile. Unpin to remove it from Featured Projects. Owned public repositories remain in the repository list. The profile README and portfolio itself are excluded from featured cards via `sync.skip`. Atenza uses `alwaysFeature: true` while public and shows a sample check-in simulation.
 
 Descriptions use the project's `portfolio.json`, then a local override, GitHub description, README introduction, or fallback. New project stacks use languages, topics and recognized package.json dependencies. The optional `portfolio.json` belongs at the **root of the featured repository**, on its default branch. Example:
 

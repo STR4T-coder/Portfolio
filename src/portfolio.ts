@@ -49,13 +49,13 @@ function website(raw?:string|null) {
 }
 
 export function featured(repos: (Repo & {pinned:boolean})[]) {
-  const projects: Project[] = siteConfig.projects.filter(p=>p.manual);
+  const projects: Project[] = [];
   const captures: Capture[] = [];
   for (const repo of repos) {
-    if (!repo.pinned || repo.visibility!=='PUBLIC' || labels.skip.includes(repo.nameWithOwner)) continue;
+    if (repo.visibility!=='PUBLIC' || labels.skip.includes(repo.nameWithOwner)) continue;
     const code = `https://github.com/${repo.nameWithOwner}`;
     const local = siteConfig.projects.find(p=>p.links.some(l=>l.href===code));
-    if (local?.manual) continue;
+    if (!repo.pinned && !local?.alwaysFeature) continue;
     const options = json(repo.settings?.text);
     const name = clean(options.title) || local?.name || repo.nameWithOwner.split('/')[1];
     const site = website(repo.homepageUrl) ?? website(local?.links.find(l=>l.href!==code)?.href);
@@ -71,11 +71,12 @@ export function featured(repos: (Repo & {pinned:boolean})[]) {
     const links = [{label:labels.code,href:code}];
     if (site) links.unshift({label:mock?labels.demo:labels.live,href:(mock?demo!:site).href});
     let captureId: string | undefined;
-    if (demo && options.preview !== false) {
+    if (demo && !local?.simulation && options.preview !== false) {
       captureId = createHash('sha256').update(`${repo.nameWithOwner}:${demo.href}`).digest('hex').slice(0,20);
       captures.push({id:captureId,url:demo.href,revision:repo.pushedAt || ''});
     }
     projects.push({
+      alwaysFeature:local?.alwaysFeature, simulation:local?.simulation,
       slug:local?.slug ?? repo.nameWithOwner.toLowerCase().replace('/', '--'),
       updated:repo.pushedAt?.slice(0,10),
       problem:clean(options.problem,700)||local?.problem||section(repo.readme?.text,['problem','the problem','motivation']),
@@ -89,6 +90,7 @@ export function featured(repos: (Repo & {pinned:boolean})[]) {
       captureId,
     });
   }
+  projects.sort((a,b)=>Number(!!b.alwaysFeature)-Number(!!a.alwaysFeature));
   return {projects,captures};
 }
 

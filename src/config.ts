@@ -67,7 +67,7 @@ export const siteConfig = {
   ],
   projects: [
     {
-      manual: true,
+      alwaysFeature: true,
       slug: 'atenza',
       problem: 'Officers need to keep checking people in when a venue loses internet access, without recording the same person twice.',
       solution: 'Students generate an event-specific QR code. An officer scans it with a camera. The system records attendance offline and checks for duplicate scans in the same session.',
@@ -84,13 +84,13 @@ export const siteConfig = {
       role: "Team of 5",
       description:
         "An offline-capable QR attendance system designed for organizations with 1,000+ members. It supports event-specific QR codes, role-based access, and a self-contained attendance workflow.",
-      note: "Only collaborators with access can open this repository.",
+      note: "",
       image: "",
       imageAlt: "",
       stack: ["Astro", "React", "TypeScript", "Supabase", "Cloudflare Workers"],
       links: [
         {
-          label: "Private repository",
+          label: "Repository",
           href: "https://github.com/STR4T-coder/Atenza",
         },
       ],

@@ -18,7 +18,7 @@ type Profile = {
 const query = `query($login:String!, $after:String, $first:Boolean!) {
   user(login:$login) {
     pinnedItems(first:6,types:[REPOSITORY]) @include(if:$first) {nodes {... on Repository {
-      ...Card homepageUrl pushedAt
+      ...Card
       languages(first:5,orderBy:{field:SIZE,direction:DESC}) {nodes {name}}
       repositoryTopics(first:12) {nodes {topic {name}}}
       readme: object(expression:"HEAD:README.md") {... on Blob {text}}
@@ -33,7 +33,7 @@ const query = `query($login:String!, $after:String, $first:Boolean!) {
     }}}
   }
 }
-fragment Card on Repository {nameWithOwner visibility description primaryLanguage {name} stargazerCount}`;
+fragment Card on Repository {nameWithOwner visibility description homepageUrl pushedAt primaryLanguage {name} stargazerCount}`;
 
 // Server-side only. GitHub Actions supplies a repository-scoped token to gh.
 export async function githubProfile(profile: string) {
