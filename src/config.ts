@@ -57,6 +57,13 @@ export const siteConfig = {
   projects: [
     {
       name: "Atenza",
+      simulation: {
+        title: "Offline check-in · Simulation",
+        ready: "Ready for a sample QR code",
+        done: "✓ Sample attendance recorded offline",
+        start: "Simulate scan",
+        reset: "Reset simulation",
+      },
       subtitle: "DIGITS QR Attendance System",
       role: "Team of 5",
       description:

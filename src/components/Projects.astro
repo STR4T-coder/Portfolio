@@ -8,7 +8,7 @@ const withBase = (path: string) => /^https?:\/\//.test(path) ? path : `${import.
   <div class="mt-9 grid gap-5 lg:grid-cols-3">
     {siteConfig.projects.map((project,i) => (
       <article id={`project-${i+1}`} class="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10">
-        <div class="preview relative aspect-video overflow-hidden">
+        <button type="button" aria-haspopup="dialog" aria-label={`Preview ${project.name}`} class="preview relative aspect-video cursor-zoom-in overflow-hidden focus-visible:outline-offset-[-4px]">
           {project.image ? (
             <img src={withBase(project.image)} alt={project.imageAlt} width="1280" height="720" loading="lazy" class="size-full object-cover"/>
           ) : (
@@ -20,7 +20,18 @@ const withBase = (path: string) => /^https?:\/\//.test(path) ? path : `${import.
               </svg>
             </div>
           )}
-        </div>
+          <span class="absolute bottom-3 right-3 rounded-full bg-black/85 px-3 py-2 text-xs text-white">{project.image ? 'Enlarge ↗' : 'Simulate check-in ↗'}</span>
+        </button>
+        <dialog aria-label={`${project.name} preview`} class="w-[min(94vw,68rem)]">
+          <form method="dialog" class="flex items-center justify-between px-5 py-3 font-bold">{project.name}<button class="cursor-pointer p-3" aria-label="Close preview">✕</button></form>
+          {project.image ? <img loading="lazy" class="w-full" src={withBase(project.image)} alt={project.imageAlt}/> : (
+            project.simulation && <div class="scanner p-10 text-center">
+              <p class="font-mono text-xs uppercase tracking-widest">{project.simulation.title}</p>
+              <p class="my-8 text-2xl font-bold" role="status" data-done={project.simulation.done}>{project.simulation.ready}</p>
+              <button type="button" class="btn-primary cursor-pointer" data-scan data-reset={project.simulation.reset}>{project.simulation.start}</button>
+            </div>
+          )}
+        </dialog>
         <div class="flex grow flex-col p-6">
           <p class="section-label">{project.role}</p>
           <h3 class="mt-2 text-3xl font-bold tracking-tight">{project.name}</h3>
@@ -43,7 +54,7 @@ const withBase = (path: string) => /^https?:\/\//.test(path) ? path : `${import.
     background:radial-gradient(340px circle at var(--x,50%) var(--y,40%),#8263fc35,transparent),#11111d;
   }
   .scanner { background:radial-gradient(ellipse at center,#7642ca,#241745 75%); }
-  .scanner::after { content:''; position:absolute; width:48%; height:2px; background:#e3ffff; box-shadow:0 0 10px 3px #68e2ff; }
+  .preview .scanner::after { content:''; position:absolute; width:48%; height:2px; background:#e3ffff; box-shadow:0 0 10px 3px #68e2ff; }
   @media(prefers-reduced-motion:no-preference) {
     article, .preview > * { transition:transform .35s, border-color .35s; }
     article:hover { transform:translateY(-4px); }
@@ -55,6 +66,20 @@ const withBase = (path: string) => /^https?:\/\//.test(path) ? path : `${import.
 <script>
   const pointer = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
   document.querySelectorAll<HTMLElement>('#projects article').forEach(card => {
+    const dialog = card.querySelector('dialog')!;
+    card.querySelector('.preview')!.addEventListener('click', () => dialog.showModal());
+    const scan = dialog.querySelector<HTMLButtonElement>('[data-scan]');
+    if (scan) {
+      const status = dialog.querySelector<HTMLElement>('[role=status]')!;
+      const initial = status.textContent;
+      const start = scan.textContent;
+      const render = (scanned: boolean) => {
+        status.textContent = scanned ? status.dataset.done! : initial;
+        scan.textContent = scanned ? scan.dataset.reset! : start;
+      };
+      scan.onclick = () => render(status.textContent === initial);
+      dialog.onclose = () => render(false);
+    }
     card.addEventListener('pointermove', event => {
       if (!pointer.matches) return;
       const rect = card.getBoundingClientRect();

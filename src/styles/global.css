@@ -16,6 +16,12 @@
   html {
     scroll-behavior: smooth;
   }
+  html:has(dialog[open]) { overflow:hidden; }
+  dialog { margin:auto; max-height:85dvh; overflow:auto; color:var(--color-ink); background:#10101e; border:1px solid #ac91ff66; border-radius:1.4rem; box-shadow:0 0 80px #724ae033; }
+  dialog::backdrop { background:#050510c9; backdrop-filter:blur(10px); }
+  @media(prefers-reduced-motion:no-preference) {
+    dialog[open] { animation: reveal .22s ease-out; }
+  }
 
   #projects article { scroll-margin-top: 6rem; }
   #projects article:target h3 { color: var(--accent); }

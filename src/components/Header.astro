@@ -46,7 +46,11 @@ const links = [
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
+      <button id="find" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" class="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 px-3 hover:border-violet-300">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <kbd class="hidden text-xs lg:inline">Ctrl K</kbd>
+      </button>
       <a
         href={siteConfig.social.github}
         target="_blank"
@@ -107,9 +111,68 @@ const links = [
   </div>
 </header>
 
+<dialog id="palette" aria-label="Search portfolio" class="w-[min(92vw,32rem)]">
+  <form method="dialog" class="flex items-center gap-2 border-b border-white/15 p-4">
+    <input autofocus type="text" aria-label="Search sections, projects or tools" placeholder="Search sections, projects or tools…" class="min-w-0 grow rounded-lg p-2" />
+    <button class="cursor-pointer p-2" aria-label="Close search">✕</button>
+  </form>
+  <div class="p-3">
+    {links.map(link => <a href={link.href}>{link.label}<small>Section</small></a>)}
+    {siteConfig.projects.map((p,i) => <a href={`#project-${i+1}`} data-tools={[p.subtitle,...p.stack].join(' ')}>{p.name}<small>Project</small></a>)}
+    <p hidden role="status" class="p-4">No matches. Try a project name or tool.</p>
+  </div>
+</dialog>
+<style>
+  #palette a:not([hidden]) {display:flex;justify-content:space-between;align-items:center;padding:.75rem;border-radius:.8rem}
+  #palette a:is(:hover,:focus-visible){background:#9476ff30}
+  #palette small {color:var(--accent)}
+</style>
+
 <script>
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const find = document.querySelector<HTMLButtonElement>('#find')!;
+  const palette = document.querySelector<HTMLDialogElement>('#palette')!;
+  const input = palette.querySelector('input')!;
+  const results = Array.from(palette.querySelectorAll('a'));
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) find.querySelector('kbd')!.textContent = '⌘ K';
+  function filter() {
+    for (const item of results) {
+      const text = `${item.textContent} ${item.dataset.tools ?? ''}`;
+      item.hidden = !text.toLowerCase().includes(input.value.trim().toLowerCase());
+    }
+    palette.querySelector('p')!.hidden = results.some(item => !item.hidden);
+  }
+  input.addEventListener('input', filter);
+  find.onclick = () => {
+    if (menuToggle?.getAttribute('aria-expanded') === 'true') menuToggle.click();
+    input.value = '';
+    filter();
+    palette.showModal();
+    input.focus();
+  };
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]:not(#palette)')) {
+      e.preventDefault();
+      if (!e.repeat) palette.open ? palette.close() : find.click();
+    }
+  });
+  results.forEach(item => item.onclick = () => palette.close());
+  palette.querySelector('form')!.onsubmit = e => {
+    if (e.submitter) return;
+    e.preventDefault();
+    results.find(item => !item.hidden)?.click();
+  };
+  palette.addEventListener('keydown', e => {
+    const visible = results.filter(item => !item.hidden);
+    if (e.key === 'Enter' && e.target === input) {
+      e.preventDefault(); visible[0]?.click();
+    }
+    if (!visible.length || !['ArrowUp','ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const i = visible.indexOf(document.activeElement as HTMLAnchorElement);
+    visible[e.key === 'ArrowDown' ? (i+1)%visible.length : (i<=0 ? visible.length-1 : i-1)].focus();
+  });
 
   menuToggle?.addEventListener("click", () => {
     if (!mobileNav) return;

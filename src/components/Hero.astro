@@ -50,6 +50,8 @@ import { siteConfig as profile } from '../config';
   h1 span { color:transparent; background:linear-gradient(110deg,#e9caff,#ac92ff 40%,#83d7ff 70%,#e9caff); background-clip:text; background-size:150%; padding-right:.08em; }
   @media(max-width: 760px){ .waves { opacity:.34; } }
   @media(prefers-reduced-motion:no-preference){
+    #top::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1; background:radial-gradient(230px circle at var(--px,50%) var(--py,50%),#6de7ff2e,transparent); opacity:0; transition:opacity .4s; }
+    #top[data-lit]:has(#pause-waves:not(:checked))::after { opacity:1; }
     .waves { animation: drift 12s ease-in-out -3s infinite; }
     .aurora { animation: glow 9s ease-in-out -4s infinite alternate; }
     h1 span { animation: shimmer 4s ease-out both; }
@@ -66,3 +68,15 @@ import { siteConfig as profile } from '../config';
   }
   @media(forced-colors: active){ h1 span { color: CanvasText; } }
 </style>
+<script>
+  const hero = document.querySelector<HTMLElement>('#top')!;
+  const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+  hero.addEventListener('pointermove', e => {
+    if (!motion.matches || e.pointerType === 'touch') return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', `${e.clientX-box.left}px`);
+    hero.style.setProperty('--py', `${e.clientY-box.top}px`);
+    hero.toggleAttribute('data-lit', true);
+  });
+  hero.addEventListener('pointerleave', () => hero.removeAttribute('data-lit'));
+</script>
