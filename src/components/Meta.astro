@@ -1,0 +1,40 @@
+---
+import { siteConfig as site } from '../config';
+import type { Project } from '../portfolio';
+interface Props { project?: Project }
+const {project} = Astro.props;
+const title = project ? `${project.name} — ${site.name}` : `${site.name} — ${site.title}`;
+const description = project?.description ?? site.description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const base = import.meta.env.BASE_URL;
+const image = new URL(`${base}share/${project?.slug ?? 'portfolio'}.png`, Astro.site).href;
+const person = {'@type':'Person',name:site.name,url:new URL(base,Astro.site).href,sameAs:[site.social.github]};
+const schema = {'@context':'https://schema.org', '@type':project?'CreativeWork':'ProfilePage', name:title, description, url:canonical,image,
+  ...(project ? {contributor:person,keywords:project.stack} : {mainEntity:person})};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
+<meta name="description" content={description} />
+<meta name="theme-color" content="#080810" />
+<meta property="og:type" content={project ? 'article' : 'website'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={title} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />

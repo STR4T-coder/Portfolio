@@ -4,7 +4,9 @@ import { siteConfig } from './config';
 import { calendar, githubProfile, type Repo } from './activity';
 
 const labels = siteConfig.sync;
-export type Project = typeof siteConfig.projects[number] & {captureId?:string};
+type ConfigProject = typeof siteConfig.projects[number];
+type Story = 'problem'|'solution'|'contribution';
+export type Project = Omit<ConfigProject,Story> & Partial<Pick<ConfigProject,Story>> & {captureId?:string; updated?:string};
 export type Capture = { id: string; url: string; revision: string };
 
 function json(text?: string|null) {
@@ -21,6 +23,13 @@ function intro(markdown?: string|null) {
     .split(/\r?\n\s*\r?\n/).map(p=>p.replace(/^#.*$/gm,'').replace(/[*_`]/g,'').replace(/\s+/g,' ').trim())
     .find(p=>p.length>25 && !/^[-|>!#\[]/.test(p));
   return prose && prose.length>240 ? prose.slice(0,237).replace(/\s+\S*$/,'')+'…' : prose;
+}
+
+function section(markdown: string | null | undefined, titles: string[]) {
+  const lines = markdown?.replace(/```[\s\S]*?```/g,'').split(/\r?\n/) ?? [];
+  const start = lines.findIndex(line => titles.includes(line.replace(/^#{1,6}\s+/, '').trim().toLowerCase()) && line.startsWith('#'));
+  if (start < 0) return undefined;
+  return intro(lines.slice(start + 1).join('\n').split(/^#{1,6}\s/m)[0]);
 }
 
 function stackFor(repo: Repo) {
@@ -67,6 +76,11 @@ export function featured(repos: (Repo & {pinned:boolean})[]) {
       captures.push({id:captureId,url:demo.href,revision:repo.pushedAt || ''});
     }
     projects.push({
+      slug:local?.slug ?? repo.nameWithOwner.toLowerCase().replace('/', '--'),
+      updated:repo.pushedAt?.slice(0,10),
+      problem:clean(options.problem,700)||local?.problem||section(repo.readme?.text,['problem','the problem','motivation']),
+      solution:clean(options.solution,700)||local?.solution||section(repo.readme?.text,['solution','the solution','how it works','workflow']),
+      contribution:local?.contribution || (code.startsWith(`${siteConfig.social.github}/`) ? clean(options.contribution,700) : undefined),
       name, role:clean(options.role)||local?.role||repo.nameWithOwner,
       subtitle:mock ? `${status} · ${labels.mock}` : status,
       description:clean(options.description,420)||local?.description||clean(repo.description,420)||intro(repo.readme?.text)||labels.fallback,
@@ -85,7 +99,11 @@ export async function snapshot() {
 }
 
 export type Snapshot = Awaited<ReturnType<typeof snapshot>>;
-export async function loadPortfolio(): Promise<Snapshot> {
+let loaded: Promise<Snapshot> | undefined;
+export function loadPortfolio() {
+  return loaded ??= readPortfolio();
+}
+async function readPortfolio(): Promise<Snapshot> {
   const path = '.portfolio/profile.json';
   if (process.env.GITHUB_ACTIONS || existsSync(path)) {
     const data: Snapshot = JSON.parse(readFileSync(path,'utf8'));

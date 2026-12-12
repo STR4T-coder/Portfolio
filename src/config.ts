@@ -68,6 +68,10 @@ export const siteConfig = {
   projects: [
     {
       manual: true,
+      slug: 'atenza',
+      problem: 'Officers need to keep checking people in when a venue loses internet access, without recording the same person twice.',
+      solution: 'Students generate an event-specific QR code. An officer scans it with a camera. The system records attendance offline and checks for duplicate scans in the same session.',
+      contribution: 'I worked on the five-person team that built the DIGITS attendance system.',
       name: "Atenza",
       simulation: {
         title: "Offline check-in · Simulation",
@@ -93,11 +97,15 @@ export const siteConfig = {
     },
     {
       name: "BetterPalo",
+      slug: 'betterpalo',
+      problem: 'Before applying for a cedula, a resident needs to know where to go, what to bring, and how much to pay. Finding those details in the full Citizen’s Charter takes time.',
+      solution: 'Search for “cedula” and open the Community Tax Certificate guide. It lists the issuing office, requirements, fees, and application steps. A source link and verification date let residents check the details.',
+      contribution: 'I share responsibility for infrastructure and continuous integration. I also review changes and check transcribed guides against their sources.',
       preview: '/services/cedula/',
       subtitle: "Community public-service portal",
       role: "Team of 5",
       description:
-        "An unofficial, community-run portal that helps Palo residents find, understand, and verify public services using the municipality's Citizen's Charter. I co-own infrastructure and CI, serve as a second reviewer, and help verify transcribed service guides.",
+        "An unofficial, community-run portal that helps residents of Palo, Leyte, find and verify public service information from the municipality’s Citizen’s Charter.",
       note: "",
       image: "/images/betterpalo-cedula.png",
       imageAlt:
@@ -116,6 +124,10 @@ export const siteConfig = {
     },
     {
       name: "BidPilot Labs",
+      slug: 'bidpilot-labs',
+      problem: 'A small contractor responding to a government bid needs to track deadlines, required documents, and unfinished sections across a lengthy request for proposals.',
+      solution: 'Select a sample tender to review the due date, contract value, and drafting progress. Open the compliance checklist to identify which requirements still need work.',
+      contribution: 'I built the prototype independently, including the bid dashboard and compliance checklist for janitorial, landscaping, and IT services scenarios.',
       preview: '/app/',
       mockData: true,
       subtitle: "Bid-preparation prototype",
@@ -139,6 +151,11 @@ export const siteConfig = {
       ],
     },
   ],
+  details: {
+    view: 'View project', back: 'Back to projects', problem: 'The problem', solution: 'How it works',
+    contribution: 'My contribution', stack: 'Technology stack', updated: 'Last repository push',
+    next: 'Next project', portfolio: 'Developer portfolio',
+  },
   sync: {
     skip: ['STR4T-coder/STR4T-coder','STR4T-coder/Portfolio'],
     pinned: 'Pinned project', code: 'Repository', live: 'Live site', demo: 'Demo',

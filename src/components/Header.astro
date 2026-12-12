@@ -122,7 +122,7 @@ const links = [
   <div class="p-3">
     {links.map(link => <a href={link.href}>{link.label}<small>Section</small></a>)}
     <a href="#activity">{siteConfig.activity.title}<small>Section</small></a>
-    {projects.map((p,i) => <a href={`#project-${i+1}`} data-tools={[p.subtitle,...p.stack].join(' ')}>{p.name}<small>Project</small></a>)}
+    {projects.map(p => <a href={`${import.meta.env.BASE_URL}projects/${p.slug}/`} data-tools={[p.subtitle,...p.stack].join(' ')}>{p.name}<small>Project</small></a>)}
     <p hidden role="status" class="p-4">No matches. Try a project name or tool.</p>
   </div>
 </dialog>

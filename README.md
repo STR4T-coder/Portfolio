@@ -53,6 +53,12 @@ Optional fields include `description`, `stack` (array), and `imageAlt`. `preview
 
 For a local refresh use `gh auth login`, `npm run sync`, `npm run screenshots`, then `npm run build`. Windows uses Edge; elsewhere install Chromium with `npx playwright install chromium`. The local snapshot in `.portfolio/profile.json` is reused until refreshed; rerun sync after editing project overrides. CI uses the automatic GitHub token for sync only.
 
+### Project pages and sharing
+
+The build generates `/Portfolio/projects/<slug>/`, `/Portfolio/share/<slug>.png`, and `/Portfolio/sitemap.xml`. New pins use `owner--repository` in lowercase. Unpinning removes the generated page. Share the project URL, not the PNG.
+
+For case studies, use README headings `## Problem` and `## How it works` with a short introductory paragraph, or set `problem` and `solution` in `portfolio.json`. Personal contribution text comes from local entries or the `contribution` field in your own repository. Public project dates reflect the last repository push.
+
 ## Deploy
 
 The workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push to `main`, and can also be run manually from the **Actions** tab.

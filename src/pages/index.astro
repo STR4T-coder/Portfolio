@@ -13,38 +13,14 @@ import { siteConfig } from "../config";
 import { loadPortfolio } from '../portfolio';
 import "../styles/global.css";
 
-const siteUrl = "https://str4t-coder.github.io/Portfolio/";
+import Meta from '../components/Meta.astro';
 const {projects,days,repos} = await loadPortfolio();
 ---
 
 <!doctype html>
 <html lang="en" style={`--accent: ${siteConfig.accentColor}`}>
   <head>
-    <meta charset="utf-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href={`${import.meta.env.BASE_URL}favicon.svg`}
-    />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={siteConfig.description} />
-    <meta name="theme-color" content="#080810" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content={`${siteConfig.name} — ${siteConfig.title}`}
-    />
-    <meta property="og:description" content={siteConfig.description} />
-    <meta property="og:url" content={siteUrl} />
-    <link rel="canonical" href={siteUrl} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <title>{siteConfig.name} — {siteConfig.title}</title>
+    <Meta />
   </head>
   <body class="isolate">
     <Backdrop />
