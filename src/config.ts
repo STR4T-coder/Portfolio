@@ -10,7 +10,7 @@ export const siteConfig = {
   availability: "Open to internships and junior developer roles",
   location: "Leyte, Philippines",
   intro:
-    "I build practical web systems for real community needs — from offline attendance tools to public-service portals and bid workflows.",
+    "I study Information Technology at Leyte Normal University. I build web tools for student organizations, residents of Palo, and small contractors.",
   aboutMe: [
     "I'm an Information Technology student at Leyte Normal University who enjoys turning messy, real-world workflows into clear, dependable interfaces.",
     "I currently serve as Vice President of the Developmental Integrated Group of Information Technology Students (DIGITS). My recent work has focused on offline-first tools, civic information, and small-team product delivery.",
@@ -61,13 +61,13 @@ export const siteConfig = {
       role: "Team of 5",
       description:
         "An offline-capable QR attendance system designed for organizations with 1,000+ members. It supports event-specific QR codes, role-based access, and a self-contained attendance workflow.",
-      note: "The repository is private; request access on GitHub.",
+      note: "Only collaborators with access can open this repository.",
       image: "",
       imageAlt: "",
       stack: ["Astro", "React", "TypeScript", "Supabase", "Cloudflare Workers"],
       links: [
         {
-          label: "Repository (request access)",
+          label: "Private repository",
           href: "https://github.com/STR4T-coder/Atenza",
         },
       ],

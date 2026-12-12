@@ -30,7 +30,7 @@ All site copy and project data live in `src/config.ts`. Components read from tha
 - Project images go in `public/images/` and are referenced in `src/config.ts` as `/images/<file>`. The Projects component adds the `/Portfolio/` base path.
 - Keep private contact details out of the site unless you explicitly intend to publish them.
 - No résumé is currently published. If you add one, put it in `public/` and build the link with `${import.meta.env.BASE_URL}` so it works under `/Portfolio/`.
-- The page is composed in `src/pages/index.astro`: Hero, About, Projects, Skills, Leadership, and Footer.
+- The page is composed in `src/pages/index.astro`: Hero, Projects, About, Skills, Leadership, and Footer. Skill groups link to projects with matching stack entries.
 
 ## Deploy
 
