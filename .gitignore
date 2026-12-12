@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Private résumé source
+/Mayne-Russel-Marasigan-Resume.pdf
+
 # macOS-specific files
 .DS_Store
 

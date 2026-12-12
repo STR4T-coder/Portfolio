@@ -26,15 +26,23 @@ export const siteConfig = {
   skills: [
     {
       label: "Languages",
-      items: ["TypeScript", "JavaScript", "HTML", "CSS"],
+      items: ["TypeScript", "JavaScript", "Python", "Java", "HTML", "CSS"],
     },
     {
-      label: "Frameworks & libraries",
-      items: ["Astro", "React", "Tailwind CSS", "Hono"],
+      label: "Web & mobile",
+      items: ["Astro", "React", "Tailwind CSS", "React Native"],
     },
     {
-      label: "Platforms & tools",
-      items: ["Cloudflare Workers", "Supabase", "Git & GitHub", "GitHub Actions"],
+      label: "Backend & databases",
+      items: ["FastAPI", "Hono", "Laravel", "Supabase", "PostgreSQL", "MySQL"],
+    },
+    {
+      label: "Cloud & infrastructure",
+      items: ["Cloudflare Workers", "Docker", "Linux", "GitHub Actions"],
+    },
+    {
+      label: "Development tools",
+      items: ["Git & GitHub", "Cursor", "Claude Code", "Codex", "OpenCode"],
     },
     {
       label: "Practices",
@@ -114,11 +122,11 @@ export const siteConfig = {
     organization:
       "Developmental Integrated Group of Information Technology Students (DIGITS)",
     description:
-      "Serving as Vice President of DIGITS, the IT student organization at Leyte Normal University.",
+      "I currently serve as Vice President of DIGITS at Leyte Normal University. Previously, I served as Supreme Student Council President at St. Mary’s Academy of Palo Inc. (2023–2024).",
   },
   education: {
     school: "Leyte Normal University",
     program: "Information Technology",
-    status: "Undergraduate",
+    status: "Dean’s List",
   },
 };
