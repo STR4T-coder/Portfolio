@@ -25,6 +25,15 @@ const { belt } = siteConfig;
   </div>
 </section>
 <style>
+  @media(max-width:639px){
+    section {margin-bottom:1rem;padding-inline:1rem}
+    section > div {gap:.6rem;padding:.6rem;border-radius:1.15rem}
+    section > div > div:first-child {display:flex;align-items:center;justify-content:space-between;padding-inline:.45rem}
+    .section-label {font-size:.6rem;letter-spacing:.14em}
+    h2 {font-size:.875rem}
+    ul {padding-block:.75rem}
+    li {padding-inline:1rem;gap:.5rem;font-size:.82rem}
+  }
   @keyframes conveyor { to { transform:translateX(-50%); } }
   @media(prefers-reduced-motion:no-preference) {
     .track { animation:conveyor 34s linear infinite; }

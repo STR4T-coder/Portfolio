@@ -23,7 +23,7 @@ const links = [
       </span>
       <span class="min-w-0">
         <span class="block truncate text-sm font-semibold tracking-tight">
-          {siteConfig.name}
+          <span class="sm:hidden">{siteConfig.mobileName}</span><span class="hidden sm:inline">{siteConfig.name}</span>
         </span>
         <span
           class="hidden font-mono text-[9px] uppercase tracking-[0.16em] text-ink/45 sm:block"
@@ -84,13 +84,13 @@ const links = [
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden border-t border-line/80 bg-paper md:hidden">
+  <div id="mobile-nav" class="absolute inset-x-0 top-full hidden border-y border-line bg-paper shadow-2xl md:hidden">
     <nav
       class="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8"
       aria-label="Mobile"
     >
       {
-        links.map((link) => (
+        [...links, { label: siteConfig.activity.title, href: '#activity' }].map((link) => (
           <a
             href={link.href}
             class="border-b border-line/60 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60 last:border-0"
@@ -124,6 +124,16 @@ const links = [
   </div>
 </dialog>
 <style>
+  #mobile-nav {max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain}
+  #mobile-nav a {display:flex;align-items:center;justify-content:space-between;min-height:50px;font:600 1rem var(--font-sans);text-transform:none;letter-spacing:0;color:#eeeafc}
+  #mobile-nav a:not([target])::after {content:'↓';color:var(--accent)}
+  #menu-toggle[aria-expanded=true] {background:#bcaaff25;border-color:var(--accent)}
+  #menu-toggle[aria-expanded=true] path {d:path('M5 5L19 19M19 5L5 19')}
+  @media(max-width:767px){
+    header > div:first-child {padding:.55rem 1rem;gap:.5rem}
+    #find,#menu-toggle {width:44px;height:44px;justify-content:center}
+    #palette {max-height:80dvh}
+  }
   #palette a:not([hidden]) {display:flex;justify-content:space-between;align-items:center;padding:.75rem;border-radius:.8rem}
   #palette a:is(:hover,:focus-visible){background:#9476ff30}
   #palette small {color:var(--accent)}
@@ -132,6 +142,19 @@ const links = [
 <script>
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  function closeMenu() {
+    mobileNav?.classList.add('hidden');
+    menuToggle?.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('pointerdown',event=>{
+    if (event.target instanceof Node && !mobileNav?.contains(event.target) && !menuToggle?.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && menuToggle?.getAttribute('aria-expanded')==='true') {
+      closeMenu(); menuToggle.focus();
+    }
+  });
+  matchMedia('(min-width:768px)').addEventListener('change',closeMenu);
   const find = document.querySelector<HTMLButtonElement>('#find')!;
   const palette = document.querySelector<HTMLDialogElement>('#palette')!;
   const input = palette.querySelector('input')!;

@@ -73,3 +73,23 @@
 @layer utilities {
   .text-ink\/40, .text-ink\/45, .text-ink\/55 { color: #aba9be; }
 }
+
+@media (max-width:639px) {
+  .section-title {font-size:clamp(1.8rem,8vw,2.15rem);margin-top:.5rem;line-height:1.15;text-wrap:balance}
+  .section-label {letter-spacing:.15em}
+  #about > div, #skills > div, #leadership > div {padding:2.5rem 1rem}
+  #about > div > div, #leadership > div > div {gap:1.4rem}
+  #about dl {margin-top:1.5rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  #about dt, #leadership article > div > p {font-size:.7rem}
+  #leadership article, #leadership article + div {padding:1.25rem;border-radius:1.25rem}
+  #skills dl {font-size:.94rem}
+  #skills dl > div {padding-block:1rem;gap:.45rem}
+  #skills dd:empty {display:none}
+  #skills dd a, footer nav a {display:inline-flex;align-items:center;min-height:44px}
+  #activity {padding-inline:1rem}
+  #activity > div {padding-block:2.5rem}
+  #activity > div > div:first-child {margin-bottom:1.1rem}
+  footer > div {padding:1.6rem 1rem calc(1.6rem + env(safe-area-inset-bottom));gap:.8rem}
+  footer nav a {font-size:.72rem}
+  a:active,button:active {opacity:.78}
+}

@@ -14,21 +14,31 @@ const resumeUrl = `${import.meta.env.BASE_URL}${profile.resume.file}`;
   </label>
   <Frog />
   <p class="mx-auto flex w-fit items-center gap-3 rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs text-ink/85">
-    <span class="size-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_#50ebac]"></span>{profile.availability}
+    <span class="size-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_#50ebac]"></span><span class="sm:hidden">{profile.mobileAvailability}</span><span class="hidden sm:inline">{profile.availability}</span>
   </p>
   <h1 class="mt-7 text-[clamp(2.5rem,10.5vw,6.75rem)] leading-[1.03] tracking-[-.065em] font-extrabold">
     {profile.displayName}<br/><span>A. {profile.lastName}</span>
   </h1>
   <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">{profile.intro}</p>
-  <div class="mt-8 flex flex-wrap justify-center gap-3">
+  <div class="actions mt-8 flex flex-wrap justify-center gap-3">
     <a href="#projects" class="btn-primary shadow-[0_0_32px_#9873ff55]">View projects ↓</a>
     <a href={resumeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">{profile.resume.view}</a>
-    <a href={resumeUrl} download class="btn-secondary">{profile.resume.label}</a>
+    <a href={resumeUrl} download class="btn-secondary"><span class="sm:hidden">{profile.resume.compact}</span><span class="hidden sm:inline">{profile.resume.label}</span></a>
     <a href={profile.social.github} class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
   <a class="mt-5 inline-block text-sm text-violet-200 hover:underline" href={`mailto:${profile.social.email}`}>{profile.social.email}</a>
 </section>
 <style>
+  @media(max-width:639px){
+    #top {padding:2rem 1rem 4.5rem}
+    #top h1 {font-size:clamp(2.5rem,12.2vw,4rem);margin-top:1.3rem;letter-spacing:-.055em}
+    #top p:last-of-type {margin-top:1rem;font-size:.96rem;line-height:1.6;text-wrap:pretty;color:#d4d3e1}
+    .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:25rem;margin:1.4rem auto 0}
+    .actions a {min-height:46px;padding:.6rem .25rem;border-radius:.9rem;font-size:.875rem}
+    .actions a:nth-child(n+3) {background:#ffffff08;border-color:#ffffff18;color:#d4c7ff}
+    #top > a {margin-top:.45rem;line-height:44px}
+    #top label {bottom:12px;right:16px}
+  }
   #pause-waves:focus-visible + label { outline:2px solid var(--accent); outline-offset:3px; }
   #pause-waves:not(:checked) + label .play, #pause-waves:checked + label .pause { display:none; }
   #pause-waves:checked ~ h1, #pause-waves:checked ~ h1 span { animation-play-state:paused; }
