@@ -24,7 +24,7 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/share/1H95Q7QRXB/",
     instagram: "https://www.instagram.com/xiell1_/",
   },
-  resume: { file: 'Mayne-Marasigan-Resume.pdf', label: 'Download résumé ↓' },
+  resume: { file: 'Mayne-Marasigan-Resume.pdf', view: 'View résumé ↗', label: 'Download résumé ↓' },
   belt: { label: 'Daily drivers', title: 'Tools I work with', tools: ['Astro','React','TypeScript','Tailwind CSS','Supabase','Cloudflare','Python','Docker','GitHub','PostgreSQL','Git'] },
   activity: {
     title: 'GitHub Activity', link: 'View GitHub profile ↗', period: 'in the last year',

@@ -1,6 +1,7 @@
 ---
 import { siteConfig as profile } from '../config';
 import Frog from './Frog.astro';
+const resumeUrl = `${import.meta.env.BASE_URL}${profile.resume.file}`;
 ---
 <section id="top" class="relative isolate overflow-hidden scroll-mt-20 px-5 py-20 text-center md:py-28">
   <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" />
@@ -21,7 +22,8 @@ import Frog from './Frog.astro';
   <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">{profile.intro}</p>
   <div class="mt-8 flex flex-wrap justify-center gap-3">
     <a href="#projects" class="btn-primary shadow-[0_0_32px_#9873ff55]">View projects ↓</a>
-    <a href={`${import.meta.env.BASE_URL}${profile.resume.file}`} download class="btn-secondary">{profile.resume.label}</a>
+    <a href={resumeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">{profile.resume.view}</a>
+    <a href={resumeUrl} download class="btn-secondary">{profile.resume.label}</a>
     <a href={profile.social.github} class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
   <a class="mt-5 inline-block text-sm text-violet-200 hover:underline" href={`mailto:${profile.social.email}`}>{profile.social.email}</a>
