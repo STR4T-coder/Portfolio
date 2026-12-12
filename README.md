@@ -29,7 +29,8 @@ All site copy and project data live in `src/config.ts`. Components read from tha
 
 - Project images go in `public/images/` and are referenced in `src/config.ts` as `/images/<file>`. The Projects component adds the `/Portfolio/` base path.
 - Keep private contact details out of the site unless you explicitly intend to publish them.
-- Replace `public/Mayne-Marasigan-Resume.pdf` only with a public copy. The original résumé is private. The public GitHub contribution calendar refreshes on each build, including the daily scheduled deployment at 16:27 UTC.
+- Replace `public/Mayne-Marasigan-Resume.pdf` only with a public copy. The original résumé is private.
+- The GitHub calendar, public profile pins and all public repositories owned by `social.github` refresh on every build. GitHub Actions runs hourly at :27 UTC, on main pushes, or manually. Scheduled runs may be delayed; GitHub disables schedules after 60 days of repository inactivity. Re-enable in Actions if needed. Local builds use an authenticated GitHub CLI (`gh auth login`) or fall back to the public calendar. Featured project descriptions and screenshots are curated in `src/config.ts`.
 - The page is composed in `src/pages/index.astro`: Hero, Projects, About, Skills, Leadership, and Footer. Skill groups link to projects with matching stack entries.
 
 ## Deploy

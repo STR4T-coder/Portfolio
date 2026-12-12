@@ -1,3 +1,60 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+type Repo = {
+  nameWithOwner: string; visibility: string; description: string | null;
+  primaryLanguage: {name: string} | null; stargazerCount: number;
+};
+type Day = {date: string; contributionCount: number; contributionLevel: string};
+type Profile = {
+  pinnedItems: {nodes: Repo[]};
+  repositories: {nodes: Repo[]; pageInfo: {hasNextPage: boolean; endCursor: string}};
+  contributionsCollection: {contributionCalendar: {weeks: {contributionDays: Day[]}[]}};
+};
+const query = `query($login:String!, $after:String, $first:Boolean!) {
+  user(login:$login) {
+    pinnedItems(first:6,types:[REPOSITORY]) @include(if:$first) {nodes {... on Repository {...Card}}}
+    repositories(first:100,after:$after,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:PUSHED_AT,direction:DESC}) {
+      nodes {...Card} pageInfo {hasNextPage endCursor}
+    }
+    contributionsCollection @include(if:$first) {contributionCalendar {weeks {
+      contributionDays {date contributionCount contributionLevel}
+    }}}
+  }
+}
+fragment Card on Repository {nameWithOwner visibility description primaryLanguage {name} stargazerCount}`;
+
+// Server-side only. GitHub Actions supplies a repository-scoped token to gh.
+export async function githubProfile(profile: string) {
+  const login = new URL(profile).pathname.slice(1);
+  const repos = new Map<string, Repo & {pinned:boolean}>();
+  const days: {date:string; count:number; level:number}[] = [];
+  const levels = ['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'];
+  let cursor = '';
+  do {
+    const args = ['api','graphql','-f',`query=${query}`,'-f',`login=${login}`,'-F',`first=${!cursor}`];
+    if (cursor) args.push('-f', `after=${cursor}`);
+    const { stdout } = await promisify(execFile)('gh',args,{timeout:30000});
+    const {data,errors} = JSON.parse(stdout);
+    if (errors?.length || !data?.user) throw new Error('Incomplete GitHub response');
+    const user: Profile = data.user;
+    const pins = user.pinnedItems?.nodes ?? [];
+    for (const repo of [...pins, ...user.repositories.nodes]) {
+      if (repo?.visibility !== 'PUBLIC' || repos.has(repo.nameWithOwner)) continue;
+      repos.set(repo.nameWithOwner,{...repo,pinned:pins.includes(repo)});
+    }
+    if (!cursor) {
+      for (const week of user.contributionsCollection.contributionCalendar.weeks) {
+        for (const d of week.contributionDays) days.push({date:d.date,count:d.contributionCount,level:levels.indexOf(d.contributionLevel)});
+      }
+    }
+    const page = user.repositories.pageInfo;
+    cursor = page.hasNextPage ? page.endCursor : '';
+  } while (cursor);
+  if (!days.length) throw new Error('Missing contribution calendar');
+  return {days, repos: [...repos.values()]};
+}
+
 export async function calendar(profile: string) {
   const user = new URL(profile).pathname.slice(1);
   const response = await fetch(`https://github.com/users/${user}/contributions`, {

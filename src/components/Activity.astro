@@ -1,11 +1,11 @@
 ---
-import { calendar } from '../activity';
+import { calendar, githubProfile } from '../activity';
 import { siteConfig } from '../config';
 const { activity, social } = siteConfig;
-const days = await calendar(social.github).catch(error => {
+const {days, repos} = await githubProfile(social.github).catch(async error => {
   if (process.env.GITHUB_ACTIONS) throw error;
-  console.warn(error);
-  return [];
+  console.warn('GitHub profile unavailable locally. Using the public calendar.');
+  return {days: await calendar(social.github).catch(()=>[]), repos: []};
 });
 const total = days.reduce((sum,d) => sum + d.count, 0);
 const offset = days.length ? new Date(days[0].date).getUTCDay() : 0;
@@ -34,6 +34,25 @@ const labels = days.flatMap(({date},i) => {
       </div>
     </div>}
     <output class="block h-6 pt-2 text-right text-xs text-ink/75"></output>
+    {repos.length > 0 && <div class="mt-7">
+      <h3 class="mb-4 text-lg font-bold">{activity.repos} · {repos.length}</h3>
+      {[repos.slice(0,6),repos.slice(6)].map((group,index)=>{
+        const list = <ul class="grid gap-3 sm:grid-cols-2">
+          {group.map(repo=><li class="min-w-0">
+            <a class="block h-full rounded-2xl border border-white/15 bg-white/5 p-4 hover:border-violet-300" href={`https://github.com/${repo.nameWithOwner}`}>
+              <strong class="block break-words text-violet-200">{repo.nameWithOwner} ↗</strong>
+              {repo.description && <p class="mt-2 break-words text-sm text-ink/80">{repo.description}</p>}
+              <div class="mt-3 flex flex-wrap gap-3 text-xs text-ink/75">
+                {repo.pinned && <b class="text-emerald-300">{activity.pinned}</b>}
+                {repo.primaryLanguage?.name}
+                <small class="text-xs" title={activity.stars}>★ {repo.stargazerCount}</small>
+              </div>
+            </a>
+          </li>)}
+        </ul>;
+        return !index ? list : group.length > 0 && <details><summary class="cursor-pointer py-4 text-violet-200">{activity.more} ({group.length})</summary>{list}</details>;
+      })}
+    </div>}
   </div>
 </section>
 <style>

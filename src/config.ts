@@ -30,6 +30,7 @@ export const siteConfig = {
   previewZoom: 'Zoom screenshot',
   belt: { label: 'Daily drivers', title: 'Tools I work with', tools: ['Astro','React','TypeScript','Tailwind CSS','Supabase','Cloudflare','Python','Docker','GitHub','PostgreSQL','Git'] },
   activity: {
+    repos: 'Public repositories', pinned: 'Pinned', stars: 'Stars', more: 'More repositories',
     title: 'GitHub Activity', link: 'View GitHub profile ↗', period: 'in the last year',
     single: 'contribution', plural: 'contributions',
   },
