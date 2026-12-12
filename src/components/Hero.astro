@@ -2,6 +2,14 @@
 import { siteConfig as profile } from '../config';
 ---
 <section id="top" class="relative isolate overflow-hidden scroll-mt-20 px-5 py-20 text-center md:py-28">
+  <input type="checkbox" id="pause-waves" class="sr-only motion-reduce:hidden" aria-label="Pause background animation" />
+  <label for="pause-waves" class="absolute bottom-4 right-5 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/30 text-white/80 hover:bg-white/10 motion-reduce:hidden">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+      <path class="play" d="M4 1l10 7-10 7z"/>
+    </svg>
+  </label>
+  <div class="aurora" aria-hidden="true"></div>
   <svg class="waves" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="none">
     <defs>
       <linearGradient id="ribbon">
@@ -34,13 +42,26 @@ import { siteConfig as profile } from '../config';
     background:radial-gradient(#dbccff42 1px,transparent 1px) center / 23px 23px;
     mask-image:linear-gradient(black, transparent 95%);
   }
-  .waves { position:absolute; inset:0; width:100%; height:100%; z-index:-1; filter:drop-shadow(0 0 10px #8564ff99); }
+  .waves, .aurora { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+  .aurora { background:radial-gradient(ellipse 38% 50% at 14% 43%, #883cff40, transparent), radial-gradient(ellipse 35% 48% at 86% 53%, #288aff38, transparent); }
+  #pause-waves:focus-visible + label { outline:2px solid var(--accent); outline-offset:3px; }
+  #pause-waves:not(:checked) + label .play, #pause-waves:checked + label .pause { display:none; }
+  #pause-waves:checked ~ :is(.waves,.aurora) { animation-play-state:paused; }
   h1 span { color:transparent; background:linear-gradient(110deg,#e9caff,#ac92ff 40%,#83d7ff 70%,#e9caff); background-clip:text; background-size:150%; padding-right:.08em; }
   @media(max-width: 760px){ .waves { opacity:.34; } }
   @media(prefers-reduced-motion:no-preference){
-    .waves { animation: drift 4s ease-in-out both; }
+    .waves { animation: drift 12s ease-in-out -3s infinite; }
+    .aurora { animation: glow 9s ease-in-out -4s infinite alternate; }
     h1 span { animation: shimmer 4s ease-out both; }
-    @keyframes drift { from {transform:translateY(8%) scaleY(.72); opacity:0} }
+    @keyframes drift {
+      0%,100% { transform:scaleX(1.14) skewY(-3deg) translateY(-4%); }
+      33% { transform:translate(4%,6%) scale(1.13,.82) skewY(4deg); }
+      67% { transform:translate(-4%,2%) scale(1.16,1.1) skewY(1deg); }
+    }
+    @keyframes glow {
+      from { transform:translate(-6%,8%) scale(1.2); }
+      to { transform:translate(6%,-8%) scale(1.2); }
+    }
     @keyframes shimmer { to {background-position:100% 0} }
   }
   @media(forced-colors: active){ h1 span { color: CanvasText; } }
