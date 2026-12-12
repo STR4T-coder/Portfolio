@@ -1,29 +1,47 @@
 ---
 import { siteConfig as profile } from '../config';
 ---
-<section id="top" class="scroll-mt-20 bg-[#163797] text-paper">
-  <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-20">
-    <div class="flex justify-between border-b border-white/40 pb-4 font-mono text-xs uppercase tracking-widest">
-      <span>Portfolio / {new Date().getFullYear()}</span><span>{profile.location}</span>
-    </div>
-    <div class="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-      <div>
-        <h1 class="text-[clamp(2rem,12vw,5.75rem)] font-extrabold leading-[0.98] tracking-[-0.065em]">
-          {profile.displayName}<br/><span class="font-serif text-[1.14em] font-normal italic tracking-tight">A. {profile.lastName}</span>
-        </h1>
-        <p class="mt-7 max-w-lg text-base leading-relaxed sm:text-lg">{profile.intro}</p>
-        <p class="mt-5 flex items-center gap-3 text-sm"><span class="size-2 shrink-0 rounded-full bg-lime-300"></span>{profile.availability}</p>
-      </div>
-      <nav aria-label="Project index">
-        <p class="mb-4 font-mono text-xs uppercase tracking-widest">Project index</p>
-        {profile.projects.map((project, i) => (
-          <a href={`#project-${i+1}`} class="flex items-center gap-4 border-t border-white/40 py-4 transition-colors last:border-b hover:bg-white/10 focus-visible:outline-white">
-            <span class="font-mono text-xs">0{i+1}</span>
-            <span class="grow"><strong class="block text-xl">{project.name}</strong><span class="text-sm text-white/85">{project.subtitle}</span></span>
-            <span aria-hidden="true">↘</span>
-          </a>
-        ))}
-      </nav>
-    </div>
+<section id="top" class="relative isolate overflow-hidden scroll-mt-20 px-5 py-20 text-center md:py-28">
+  <svg class="waves" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="ribbon">
+        <stop stop-color="#9f76ff"/><stop offset=".36" stop-color="#b875ff" stop-opacity="0"/>
+        <stop offset=".64" stop-color="#596eff" stop-opacity="0"/><stop offset="1" stop-color="#72dfff"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#ribbon)" fill="none" stroke-width="1">
+      {Array.from({length: 38}, (_, i) => (
+        <path opacity={0.75-i/60} d={`M-60 ${90+i*9} C260 ${220-i*6} 210 ${540+i*3} 695 510 S1100 ${120-i*3} 1500 ${330+i*7}`}/>
+      ))}
+    </g>
+  </svg>
+  <p class="mx-auto flex w-fit items-center gap-3 rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs text-ink/85">
+    <span class="size-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_12px_#50ebac]"></span>{profile.availability}
+  </p>
+  <h1 class="mt-7 text-[clamp(2.5rem,10.5vw,6.75rem)] leading-[1.03] tracking-[-.065em] font-extrabold">
+    {profile.displayName}<br/><span>A. {profile.lastName}</span>
+  </h1>
+  <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">{profile.intro}</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href="#projects" class="btn-primary shadow-[0_0_32px_#9873ff55]">View projects ↓</a>
+    <a href={profile.social.github} class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
 </section>
+<style>
+  #top { background: radial-gradient(ellipse at 50% -8%, #522e9690, transparent 63%); }
+  #top::before {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(#dbccff42 1px,transparent 1px) center / 23px 23px;
+    mask-image:linear-gradient(black, transparent 95%);
+  }
+  .waves { position:absolute; inset:0; width:100%; height:100%; z-index:-1; filter:drop-shadow(0 0 10px #8564ff99); }
+  h1 span { color:transparent; background:linear-gradient(110deg,#e9caff,#ac92ff 40%,#83d7ff 70%,#e9caff); background-clip:text; background-size:150%; padding-right:.08em; }
+  @media(max-width: 760px){ .waves { opacity:.34; } }
+  @media(prefers-reduced-motion:no-preference){
+    .waves { animation: drift 4s ease-in-out both; }
+    h1 span { animation: shimmer 4s ease-out both; }
+    @keyframes drift { from {transform:translateY(8%) scaleY(.72); opacity:0} }
+    @keyframes shimmer { to {background-position:100% 0} }
+  }
+  @media(forced-colors: active){ h1 span { color: CanvasText; } }
+</style>

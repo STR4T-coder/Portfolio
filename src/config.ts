@@ -6,11 +6,11 @@ export const siteConfig = {
   title: "Information Technology Student & Developer",
   description:
     "Portfolio of Mayne Russel A. Marasigan, an Information Technology student at Leyte Normal University building offline-first and civic web systems.",
-  accentColor: "#2448d8",
+  accentColor: "#c1afff",
   availability: "Open to internships and junior developer roles",
   location: "Leyte, Philippines",
   intro:
-    "I study Information Technology at Leyte Normal University. I build web tools for student organizations, residents of Palo, and small contractors.",
+    "I’m an IT student at Leyte Normal University building offline attendance tools, public service guides, and software for small contractors.",
   aboutMe: [
     "I'm an Information Technology student at Leyte Normal University who enjoys turning messy, real-world workflows into clear, dependable interfaces.",
     "I currently serve as Vice President of the Developmental Integrated Group of Information Technology Students (DIGITS). My recent work has focused on offline-first tools, civic information, and small-team product delivery.",

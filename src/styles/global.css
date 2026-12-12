@@ -7,9 +7,9 @@
     serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
-  --color-paper: #f7f4ed;
-  --color-ink: #16181d;
-  --color-line: #ded8ca;
+  --color-paper: #080810;
+  --color-ink: #f6f5ff;
+  --color-line: #292837;
 }
 
 @layer base {
@@ -33,7 +33,7 @@
 
   ::selection {
     background-color: var(--accent);
-    color: white;
+    color: var(--color-paper);
   }
 
   :focus-visible {
@@ -48,11 +48,11 @@
   }
 
   .section-title {
-    @apply mt-4 font-serif text-[2.6rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl;
+    @apply mt-3 text-4xl font-bold leading-tight tracking-[-0.05em] text-ink sm:text-5xl;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full border border-ink/10 bg-white/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/65;
+    @apply inline-flex items-center rounded-lg border border-ink/10 bg-white/5 px-2 py-1 font-mono text-xs text-ink/80;
   }
 
   .btn-primary {
@@ -60,6 +60,10 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink/40 hover:bg-white/60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-paper/70 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink/40 hover:bg-white/10;
   }
+}
+
+@layer utilities {
+  .text-ink\/40, .text-ink\/45, .text-ink\/55 { color: #aba9be; }
 }

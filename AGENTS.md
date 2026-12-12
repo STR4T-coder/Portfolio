@@ -28,8 +28,8 @@ Single-page Astro portfolio. `README.md` covers local runs and deployment; this 
 
 ## Structure
 
-- `src/pages/index.astro` composes Header, Hero, About, Projects, Skills, Leadership, and Footer.
-- `Header.astro` owns the only client-side behavior (mobile nav toggle); the remaining sections are static.
+- `src/pages/index.astro` composes Header, Hero, Projects, About, Skills, Leadership, and Footer.
+- `Header.astro` toggles mobile navigation; `Projects.astro` handles the card spotlight.
 - All components are `.astro` (no React/Vue). Styling is Tailwind CSS v4 via `@tailwindcss/vite` and `src/styles/global.css`.
 - Fonts are Instrument Serif, Manrope, and IBM Plex Mono, loaded in `index.astro`.
 - The accent color comes from `siteConfig.accentColor` through the `--accent` CSS variable.

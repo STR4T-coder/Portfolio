@@ -1,125 +1,65 @@
 ---
-import { siteConfig } from "../config";
-
-const base = import.meta.env.BASE_URL;
-const withBase = (path: string) => {
-  if (!path) return "";
-  if (/^https?:\/\//.test(path)) return path;
-  return `${base}${path.replace(/^\//, "")}`;
-};
+import { siteConfig } from '../config';
+const withBase = (path: string) => /^https?:\/\//.test(path) ? path : `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 ---
-
-<section id="projects" class="scroll-mt-24 border-t border-line/70">
-  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-    <div
-      class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-    >
-      <div>
-        <p class="section-label">01 / Selected work</p>
-        <h2 class="section-title">Projects</h2>
-      </div>
-      <a class="section-label underline underline-offset-4" href="#top">Project index ↑</a>
-    </div>
-
-    <div class="mt-14 space-y-16 md:space-y-24">
-      {
-        siteConfig.projects.map((project, index) => (
-          <article
-            id={`project-${index + 1}`}
-            class={`grid gap-8 md:grid-cols-2 md:items-center md:gap-14 ${
-              index % 2 === 1 ? "md:[&>figure]:order-2" : ""
-            }`}
-          >
-            <figure
-              class={
-                project.image
-                  ? "overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-[0_30px_80px_-55px_rgba(22,24,29,0.5)]"
-                  : ""
-              }
-            >
-              {project.image ? (
-                <img
-                  src={withBase(project.image)}
-                  alt={project.imageAlt}
-                  width="1280"
-                  height="720"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  class="aspect-[16/9] w-full object-cover object-top"
-                />
-              ) : (
-                <div class="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink p-6 text-paper sm:p-8">
-                  <div
-                    class="absolute inset-0 opacity-10"
-                    style="background-image: linear-gradient(rgba(247,244,237,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(247,244,237,0.8) 1px, transparent 1px); background-size: 28px 28px;"
-                  >
-                  </div>
-                  <div class="absolute right-6 top-6 h-10 w-10 border-[5px] border-paper/80 p-1 bg-paper/80 bg-clip-content" />
-                  <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--accent)]/40 blur-2xl" />
-
-                  <div class="relative flex h-full flex-col justify-between">
-                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
-                      Atenza / DIGITS
-                    </p>
-                    <p class="max-w-[15rem] font-serif text-4xl leading-none sm:text-5xl">
-                      QR attendance, offline.
-                    </p>
-                    <div class="flex items-end justify-between gap-4">
-                      <span class="inline-flex items-center rounded-full border border-paper/20 bg-paper/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/70">
-                        1,000+ members
-                      </span>
-                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
-                        PWA
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </figure>
-
-            <div>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">
-                <span class="text-[var(--accent)]">0{index + 1}</span>
-                <span>{project.role}</span>
-              </div>
-
-              <h3 class="mt-4 font-serif text-4xl leading-none tracking-tight text-ink sm:text-5xl">
-                {project.name}
-              </h3>
-              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">
-                {project.subtitle}
-              </p>
-
-              <p class="mt-5 text-base leading-7 text-ink/65">
-                {project.description}
-              </p>
-              {project.note && (
-                <p class="mt-3 text-sm text-ink/45">{project.note}</p>
-              )}
-
-              <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies used">
-                {project.stack.map((item) => (
-                  <li class="tag">{item}</li>
-                ))}
-              </ul>
-
-              <div class="mt-7 flex flex-wrap gap-2.5">
-                {project.links.map((link, linkIndex) => (
-                  <a
-                    href={withBase(link.href)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class={linkIndex === 0 ? "btn-primary" : "btn-secondary"}
-                  >
-                    {link.label}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
+<section id="projects" class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-8 pb-20 sm:px-8">
+  <p class="section-label">01 / Selected work</p>
+  <h2 class="section-title">Featured projects</h2>
+  <div class="mt-9 grid gap-5 lg:grid-cols-3">
+    {siteConfig.projects.map((project,i) => (
+      <article id={`project-${i+1}`} class="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10">
+        <div class="preview relative aspect-video overflow-hidden">
+          {project.image ? (
+            <img src={withBase(project.image)} alt={project.imageAlt} width="1280" height="720" loading="lazy" class="size-full object-cover"/>
+          ) : (
+            <div class="scanner grid h-full place-items-center" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="h-3/5 text-violet-100" fill="none" stroke="currentColor">
+                <path stroke-width="3" d="M2 22V2H22 M78 2H98V22 M98 78V98H78 M22 98H2V78"/>
+                <path stroke-width="6" d="M18 18h21v21H18z M61 18h21v21H61z M18 61h21v21H18z M51 15v15m0 7v14H15m46 0h12v11h12M51 58v27m11-18v10h10m10-6v14"/>
+                <path stroke-width="8" d="M25 29h7m33 0h9M25 71h7"/>
+              </svg>
             </div>
-          </article>
-        ))
-      }
-    </div>
+          )}
+        </div>
+        <div class="flex grow flex-col p-6">
+          <p class="section-label">{project.role}</p>
+          <h3 class="mt-2 text-3xl font-bold tracking-tight">{project.name}</h3>
+          <p class="mt-1 text-sm font-semibold text-ink/85">{project.subtitle}</p>
+          <p class="mt-4 text-sm leading-6 text-ink/75">{project.description}</p>
+          {project.note && <p class="mt-3 text-xs text-ink/65">{project.note}</p>}
+          <ul class="mt-5 mb-7 flex flex-wrap gap-1.5">{project.stack.map(tool => <li class="tag">{tool}</li>)}</ul>
+          <div class="mt-auto flex flex-wrap gap-5 border-t border-white/10 pt-5">
+            {project.links.map(link => <a class="text-sm font-bold text-[var(--accent)] hover:underline" href={withBase(link.href)} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+          </div>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
+<style>
+  article { background:#11111d; }
+  article:is(:hover,:focus-within,:target) {
+    border-color:#b098ff88;
+    background:radial-gradient(340px circle at var(--x,50%) var(--y,40%),#8263fc35,transparent),#11111d;
+  }
+  .scanner { background:radial-gradient(ellipse at center,#7642ca,#241745 75%); }
+  .scanner::after { content:''; position:absolute; width:48%; height:2px; background:#e3ffff; box-shadow:0 0 10px 3px #68e2ff; }
+  @media(prefers-reduced-motion:no-preference) {
+    article, .preview > * { transition:transform .35s, border-color .35s; }
+    article:hover { transform:translateY(-4px); }
+    article:hover .preview > * { transform:scale(1.05); }
+    article:hover .scanner::after { animation:scan 1.5s ease-in-out 2; }
+    @keyframes scan { 25% {translate:0 -35px} 75% {translate:0 35px} }
+  }
+</style>
+<script>
+  const pointer = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  document.querySelectorAll<HTMLElement>('#projects article').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (!pointer.matches) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+    });
+  });
+</script>
