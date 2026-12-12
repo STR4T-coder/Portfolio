@@ -26,13 +26,8 @@ export const siteConfig = {
   resume: { file: 'Mayne-Marasigan-Resume.pdf', label: 'Download résumé ↓' },
   belt: { label: 'Daily drivers', title: 'Tools I work with', tools: ['Astro','React','TypeScript','Tailwind CSS','Supabase','Cloudflare','Python','Docker','GitHub','PostgreSQL','Git'] },
   activity: {
-    title: 'GitHub activity', link: 'View GitHub profile ↗',
-    snapshot: [
-      {repo:'STR4T-coder/BidLabs', date:'2026-11-22', label:'Made repository public'},
-      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Pull request'},
-      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Pushed code'},
-      {repo:'BetterPalo/BetterPalo', date:'2026-11-20', label:'Reviewed a pull request'},
-    ],
+    title: 'GitHub Activity', link: 'View GitHub profile ↗', period: 'in the last year',
+    single: 'contribution', plural: 'contributions',
   },
   skills: [
     {

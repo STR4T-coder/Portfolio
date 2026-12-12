@@ -1,41 +1,62 @@
 ---
-import { recent } from '../activity';
+import { calendar } from '../activity';
 import { siteConfig } from '../config';
 const { activity, social } = siteConfig;
-const rows = await recent(social.github).catch(()=>[]);
+const days = await calendar(social.github).catch(error => {
+  if (process.env.GITHUB_ACTIONS) throw error;
+  console.warn(error);
+  return [];
+});
+const total = days.reduce((sum,d) => sum + d.count, 0);
+const offset = days.length ? new Date(days[0].date).getUTCDay() : 0;
+const weeks = Math.ceil((days.length+offset)/7);
+const month = new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'});
+const fullDate = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'});
+const labels = days.flatMap(({date},i) => {
+  const column = Math.floor((i+offset)/7)+1;
+  if ((i && !date.endsWith('-01')) || column > weeks-2 || (i && column<4)) return [];
+  return [{column, name:month.format(new Date(date))}];
+});
 ---
-<section id="activity" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8">
-  <div class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-9">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <h2 class="text-3xl font-bold tracking-tight">{activity.title}</h2>
-      <a href={social.github} class="text-violet-300 hover:underline">{activity.link}</a>
+<section id="activity" class="mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8">
+  <div class="border-y border-white/10 py-14">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-extrabold tracking-tight sm:text-2xl"><a class="hover:underline" href={social.github}>{activity.title}</a></h2>
+      {days.length ? <p class="text-sm text-ink/70"><strong class="text-ink">{total.toLocaleString('en-US')}</strong> {activity.period}</p> : <a href={social.github}>{activity.link}</a>}
     </div>
-    <ul>{(rows.length ? rows : activity.snapshot).map(row=><li><a href={`https://github.com/${row.repo}`}>{row.repo}</a><span>{row.label}</span><time>{row.date}</time></li>)}</ul>
+    {days.length > 0 && <div class="viewport" tabindex="0" role="region" aria-label={activity.title}>
+      <div class="calendar" style={`--weeks:${weeks}`}>
+        {labels.map(label=><span style={`grid-column:${label.column};grid-row:1`}>{label.name}</span>)}
+        {days.map((day,i)=>{
+          const detail = `${fullDate.format(new Date(day.date))} · ${day.count} ${day.count===1?activity.single:activity.plural}`;
+          return <time datetime={day.date} title={detail} aria-label={detail} data-level={day.level} style={`grid-column:${Math.floor((i+offset)/7)+1};grid-row:${2+(i+offset)%7}`}></time>;
+        })}
+      </div>
+    </div>}
+    <output class="block h-6 pt-2 text-right text-xs text-ink/75"></output>
   </div>
 </section>
-<style is:global>
-  #activity li {display:grid;gap:.5rem;padding:1rem 0;border-top:1px solid #ffffff22;color:#c7c6da;font-size:.9rem}
-  #activity li a {color:white;font-weight:700;overflow-wrap:anywhere}
-  #activity li a:hover {color:var(--accent)}
-  #activity time {font-family:var(--font-mono);color:var(--accent)}
-  @media(min-width:768px){#activity li{grid-template-columns:1fr 1fr auto}}
+<style>
+  .viewport { overflow-x:auto; scrollbar-width:thin; scrollbar-color:#353942 transparent; }
+  .calendar { display:grid; grid-template-columns:repeat(var(--weeks),minmax(0,1fr)); min-width:690px; gap:3px; padding:2px; }
+  span { color:#a0a6b1; font-size:12px; padding-bottom:5px; }
+  time { aspect-ratio:1; border-radius:3px; background:#181d24; }
+  [data-level="1"] {background:#0d4429}
+  [data-level="2"] {background:#006d32}
+  [data-level="3"] {background:#26a641}
+  [data-level="4"] {background:#39d353}
+  time:hover {outline:1px solid white}
 </style>
 <script>
-  import {recent} from '../activity';
-  const section = document.querySelector('#activity')!;
-  recent(section.querySelector('a')!.href).then(rows=>{
-    if (!rows.length) return;
-    section.querySelector('ul')!.replaceChildren(...rows.map(row=>{
-      const li=document.createElement('li');
-      const a=document.createElement('a');
-      a.href=`https://github.com/${row.repo}`;
-      a.textContent=row.repo;
-      const label=document.createElement('span');
-      label.textContent=row.label;
-      const date=document.createElement('time');
-      date.textContent=row.date;
-      li.append(a,label,date);
-      return li;
-    }));
-  }).catch(()=>{ /* Keep the build-time snapshot when offline. */ });
+  const viewport = document.querySelector<HTMLElement>('#activity .viewport');
+  if (viewport) {
+    viewport.scrollLeft = viewport.scrollWidth;
+    const detail = document.querySelector('#activity output')!;
+    viewport.addEventListener('pointerover', e => {
+      if (e.target instanceof HTMLTimeElement) detail.textContent = e.target.title;
+    });
+    viewport.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') detail.textContent = '';
+    });
+  }
 </script>

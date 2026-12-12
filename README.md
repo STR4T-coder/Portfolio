@@ -29,7 +29,7 @@ All site copy and project data live in `src/config.ts`. Components read from tha
 
 - Project images go in `public/images/` and are referenced in `src/config.ts` as `/images/<file>`. The Projects component adds the `/Portfolio/` base path.
 - Keep private contact details out of the site unless you explicitly intend to publish them.
-- Replace `public/Mayne-Marasigan-Resume.pdf` only with a public copy. The original résumé is private. GitHub activity uses the public events API.
+- Replace `public/Mayne-Marasigan-Resume.pdf` only with a public copy. The original résumé is private. The public GitHub contribution calendar refreshes on each build, including the daily scheduled deployment at 16:27 UTC.
 - The page is composed in `src/pages/index.astro`: Hero, Projects, About, Skills, Leadership, and Footer. Skill groups link to projects with matching stack entries.
 
 ## Deploy
