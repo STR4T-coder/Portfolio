@@ -1,92 +1,124 @@
 export const siteConfig = {
-  name: "Ryan Fitzgerald",
-  title: "Senior Software Engineer",
-  description: "Portfolio website of Ryan Fitzgerald",
-  accentColor: "#1d4ed8",
+  name: "Mayne Russel A. Marasigan",
+  displayName: "Mayne Russel",
+  lastName: "Marasigan",
+  initials: "MR",
+  title: "Information Technology Student & Developer",
+  description:
+    "Portfolio of Mayne Russel A. Marasigan, an Information Technology student at Leyte Normal University building offline-first and civic web systems.",
+  accentColor: "#2448d8",
+  availability: "Open to internships and junior developer roles",
+  location: "Leyte, Philippines",
+  intro:
+    "I build practical web systems for real community needs — from offline attendance tools to public-service portals and bid workflows.",
+  aboutMe: [
+    "I'm an Information Technology student at Leyte Normal University who enjoys turning messy, real-world workflows into clear, dependable interfaces.",
+    "I currently serve as Vice President of the Developmental Integrated Group of Information Technology Students (DIGITS). My recent work has focused on offline-first tools, civic information, and small-team product delivery.",
+  ],
   social: {
-    email: "your-email@example.com",
-    linkedin: "https://linkedin.com/in/yourprofile",
-    twitter: "https://x.com/rfitzio",
-    github: "https://github.com/RyanFitzgerald",
+    email: "",
+    linkedin: "",
+    twitter: "",
+    github: "https://github.com/STR4T-coder",
+    facebook: "https://www.facebook.com/share/1H95Q7QRXB/",
+    instagram: "https://www.instagram.com/xiell1_/",
   },
-  aboutMe:
-    "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rem quos asperiores nihil consequatur tempore cupiditate architecto natus commodi corrupti quas quasi facere est, dignissimos odit nam veniam sapiente ut, vitae eligendi ipsum dolor, nostrum ullam impedit! Corrupti ratione mollitia temporibus necessitatibus, consectetur reiciendis recusandae id, dolorum quaerat, vero pariatur. Ratione!",
-  skills: ["Javascript", "React", "Node.js", "Python", "AWS", "Docker"],
+  skills: [
+    {
+      label: "Languages",
+      items: ["TypeScript", "JavaScript", "HTML", "CSS"],
+    },
+    {
+      label: "Frameworks & libraries",
+      items: ["Astro", "React", "Tailwind CSS", "Hono"],
+    },
+    {
+      label: "Platforms & tools",
+      items: ["Cloudflare Workers", "Supabase", "Git & GitHub", "GitHub Actions"],
+    },
+    {
+      label: "Practices",
+      items: [
+        "Offline-first PWAs",
+        "Responsive interfaces",
+        "Role-based access",
+        "Code review",
+      ],
+    },
+  ],
   projects: [
     {
-      name: "AI Dev Roundup Newsletter",
+      name: "Atenza",
+      subtitle: "DIGITS QR Attendance System",
+      role: "Team of 5",
       description:
-        "One concise email. Five minutes. Every Tuesday. Essential AI news & trends, production-ready libraries, powerful AI tools, and real-world code examples",
-      link: "https://aidevroundup.com/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "An offline-capable QR attendance system designed for organizations with 1,000+ members. It supports event-specific QR codes, role-based access, and a self-contained attendance workflow.",
+      note: "The repository is private; request access on GitHub.",
+      image: "",
+      imageAlt: "",
+      stack: ["Astro", "React", "TypeScript", "Supabase", "Cloudflare Workers"],
+      links: [
+        {
+          label: "Repository (request access)",
+          href: "https://github.com/STR4T-coder/Atenza",
+        },
+      ],
     },
     {
-      name: "Chrome Extension Mastery: Build Full-Stack Extensions with React & Node.js",
+      name: "BetterPalo",
+      subtitle: "Community public-service portal",
+      role: "Team of 5",
       description:
-        "Master the art of building production-ready, full-stack Chrome Extensions using modern web technologies and best practices",
-      link: "https://fullstackextensions.com/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
+        "An unofficial, community-run portal that helps Palo residents find, understand, and verify public services using the municipality's Citizen's Charter. I co-own infrastructure and CI, serve as a second reviewer, and help verify transcribed service guides.",
+      note: "",
+      image: "/images/betterpalo-cedula.png",
+      imageAlt:
+        "BetterPalo service page showing requirements and steps for a public service.",
+      stack: ["Astro", "TypeScript", "Tailwind CSS", "Cloudflare Workers"],
+      links: [
+        {
+          label: "Live site",
+          href: "https://betterpalo.betterpalogov.workers.dev",
+        },
+        {
+          label: "Repository",
+          href: "https://github.com/BetterPalo/BetterPalo",
+        },
+      ],
     },
     {
-      name: "ExtensionKit",
+      name: "BidPilot Labs",
+      subtitle: "Bid-preparation prototype",
+      role: "Solo project",
       description:
-        "Kit to jump-start your Chrome extension projects with a variety of battle-tested starter templates & examples",
-      link: "https://extensionkit.io/?ref=devportfolio",
-      skills: ["React", "Node.js", "AWS"],
-    },
-  ],
-  experience: [
-    {
-      company: "Tech Company",
-      title: "Senior Software Engineer",
-      dateRange: "Jan 2022 - Present",
-      bullets: [
-        "Led development of microservices architecture serving 1M+ users",
-        "Reduced API response times by 40% through optimization",
-        "Mentored team of 5 junior developers",
-      ],
-    },
-    {
-      company: "Startup Inc",
-      title: "Full Stack Developer",
-      dateRange: "Jun 2020 - Dec 2021",
-      bullets: [
-        "Built and launched MVP product from scratch using React and Node.js",
-        "Implemented CI/CD pipeline reducing deployment time by 60%",
-        "Collaborated with product team to define technical requirements",
-      ],
-    },
-    {
-      company: "Digital Agency",
-      title: "Frontend Developer",
-      dateRange: "Aug 2018 - May 2020",
-      bullets: [
-        "Developed responsive web applications for 20+ clients",
-        "Improved site performance scores by 35% on average",
-        "Introduced modern JavaScript frameworks to legacy codebases",
-      ],
-    },
-  ],
-  education: [
-    {
-      school: "University Name",
-      degree: "Bachelor of Science in Computer Science",
-      dateRange: "2014 - 2018",
-      achievements: [
-        "Graduated Magna Cum Laude with 3.8 GPA",
-        "Dean's List all semesters",
-        "President of Computer Science Club",
-      ],
-    },
-    {
-      school: "Online Platform",
-      degree: "Full Stack Development Certificate",
-      dateRange: "2019",
-      achievements: [
-        "Completed 500+ hours of coursework",
-        "Built 10+ portfolio projects",
-        "Specialized in React and Node.js",
+        "A bid-preparation prototype for small janitorial, landscaping, and IT-services contractors. The demo uses mock tender data to show the bid dashboard and compliance checklist workflow.",
+      note: "",
+      image: "/images/bidpilot-dashboard.png",
+      imageAlt:
+        "BidPilot Labs prototype showing the bid dashboard and compliance workflow with mock data.",
+      stack: ["Astro", "React", "TypeScript", "Tailwind CSS"],
+      links: [
+        {
+          label: "Demo",
+          href: "https://bidlabs.russelmarasigan6.workers.dev/app/",
+        },
+        {
+          label: "Repository",
+          href: "https://github.com/STR4T-coder/BidLabs",
+        },
       ],
     },
   ],
+  leadership: {
+    role: "Vice President",
+    organization:
+      "Developmental Integrated Group of Information Technology Students (DIGITS)",
+    description:
+      "Serving as Vice President of DIGITS, the IT student organization at Leyte Normal University.",
+  },
+  education: {
+    school: "Leyte Normal University",
+    program: "Information Technology",
+    status: "Undergraduate",
+  },
 };

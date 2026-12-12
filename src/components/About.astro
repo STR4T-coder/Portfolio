@@ -1,39 +1,67 @@
 ---
 import { siteConfig } from "../config";
+
+const facts: { label: string; value: string; href?: string }[] = [
+  {
+    label: "Education",
+    value: `${siteConfig.education.program}, ${siteConfig.education.school}`,
+  },
+  {
+    label: "Leadership",
+    value: `Vice President, DIGITS`,
+  },
+  {
+    label: "Focus",
+    value: "Civic tech, offline-first tools",
+  },
+  {
+    label: "GitHub",
+    value: "@STR4T-coder",
+    href: siteConfig.social.github,
+  },
+];
 ---
 
-<section id="about" class="p-8 sm:p-12 md:p-16 lg:p-24">
-  <div>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-      <div class="lg:col-span-4">
-        <h2
-          class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900"
-        >
-          About Me
-        </h2>
-        <div
-          class="w-[75px] h-[5px] mt-2 rounded-full"
-          style={`background-color: ${siteConfig.accentColor}`}
-        >
-        </div>
+<section id="about" class="scroll-mt-24 border-t border-line/70">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+    <div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+      <div>
+        <p class="section-label">01 / About</p>
+        <h2 class="section-title">Clear systems for real-world constraints.</h2>
       </div>
 
-      <div class="lg:col-span-8 space-y-8">
-        <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-600">
-          {siteConfig.aboutMe}
-        </p>
-
-        <div class="pt-4">
-          <div class="flex flex-wrap gap-3">
-            {
-              siteConfig.skills.map((skill) => (
-                <span class="px-3 sm:px-4 py-1.5 sm:py-2 bg-gray-100 text-gray-800 rounded-full text-sm sm:text-base md:text-lg font-medium hover:bg-gray-200 transition-colors duration-200">
-                  {skill}
-                </span>
-              ))
-            }
-          </div>
+      <div>
+        <div
+          class="space-y-5 text-base leading-7 text-ink/65 sm:text-lg sm:leading-8"
+        >
+          {siteConfig.aboutMe.map((paragraph) => <p>{paragraph}</p>)}
         </div>
+
+        <dl class="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {
+            facts.map((fact) => (
+              <div class="border-t border-line/80 pt-3">
+                <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-ink/40">
+                  {fact.label}
+                </dt>
+                <dd class="mt-1.5 text-sm font-medium text-ink/80">
+                  {fact.href ? (
+                    <a
+                      href={fact.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                    >
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
   </div>

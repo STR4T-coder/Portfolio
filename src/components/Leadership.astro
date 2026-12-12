@@ -1,0 +1,74 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="leadership" class="scroll-mt-24 border-t border-line/70">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+    <div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+      <div>
+        <p class="section-label">04 / Leadership & education</p>
+        <h2 class="section-title">Learning by leading.</h2>
+        <p class="mt-5 max-w-sm text-sm leading-6 text-ink/55">
+          A student organization role alongside coursework and project work.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <article
+          class="rounded-[1.75rem] border border-ink/10 bg-white/60 p-7 shadow-[0_24px_70px_-55px_rgba(22,24,29,0.4)]"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40">
+              Leadership
+            </p>
+            <span class="tag">Student org</span>
+          </div>
+          <h3 class="mt-5 font-serif text-3xl tracking-tight text-ink">
+            {siteConfig.leadership.role}
+          </h3>
+          <p class="mt-2 text-sm font-semibold leading-6 text-[var(--accent)]">
+            {siteConfig.leadership.organization}
+          </p>
+          <p class="mt-4 text-base leading-7 text-ink/65">
+            {siteConfig.leadership.description}
+          </p>
+        </article>
+
+        <article
+          class="rounded-[1.75rem] border border-ink/10 bg-white/60 p-7 shadow-[0_24px_70px_-55px_rgba(22,24,29,0.4)]"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40">
+              Education
+            </p>
+            <span class="tag">{siteConfig.education.status}</span>
+          </div>
+          <h3 class="mt-5 font-serif text-3xl tracking-tight text-ink">
+            {siteConfig.education.school}
+          </h3>
+          <p class="mt-2 text-sm font-semibold leading-6 text-[var(--accent)]">
+            {siteConfig.education.program}
+          </p>
+        </article>
+
+        <div class="rounded-[1.75rem] bg-ink p-7 text-paper">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
+            Next
+          </p>
+          <h3 class="mt-4 max-w-md font-serif text-3xl leading-tight">
+            Open to internships and junior developer roles.
+          </h3>
+          <a
+            href={siteConfig.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:text-[var(--accent)]"
+          >
+            github.com/STR4T-coder
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

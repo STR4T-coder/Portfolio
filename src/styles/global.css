@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
-body {
-  font-family: 'IBM Plex Mono', monospace;
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman",
+    serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  --color-paper: #f7f4ed;
+  --color-ink: #16181d;
+  --color-line: #ded8ca;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent)];
+  }
+
+  .section-title {
+    @apply mt-4 font-serif text-[2.6rem] leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-ink/10 bg-white/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/65;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-[var(--accent)];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink/40 hover:bg-white/60;
+  }
 }
