@@ -1,5 +1,7 @@
 # build output
 dist/
+.portfolio/
+public/images/generated/
 # generated types
 .astro/
 

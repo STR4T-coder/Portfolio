@@ -3,6 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "sync": "tsx scripts/sync.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -13,5 +15,11 @@
     "astro": "^5.12.3",
     "simple-icons": "^16.40.0",
     "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "ipaddr.js": "^2.5.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15"
   }
 }

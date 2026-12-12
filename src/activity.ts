@@ -1,9 +1,13 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
-type Repo = {
+type Blob = {text:string|null}|null;
+export type Repo = {
   nameWithOwner: string; visibility: string; description: string | null;
   primaryLanguage: {name: string} | null; stargazerCount: number;
+  homepageUrl?:string; pushedAt?:string;
+  readme?:Blob; settings?:Blob; manifest?:Blob;
+  languages?:{nodes:{name:string}[]}; repositoryTopics?:{nodes:{topic:{name:string}}[]};
 };
 type Day = {date: string; contributionCount: number; contributionLevel: string};
 type Profile = {
@@ -13,7 +17,14 @@ type Profile = {
 };
 const query = `query($login:String!, $after:String, $first:Boolean!) {
   user(login:$login) {
-    pinnedItems(first:6,types:[REPOSITORY]) @include(if:$first) {nodes {... on Repository {...Card}}}
+    pinnedItems(first:6,types:[REPOSITORY]) @include(if:$first) {nodes {... on Repository {
+      ...Card homepageUrl pushedAt
+      languages(first:5,orderBy:{field:SIZE,direction:DESC}) {nodes {name}}
+      repositoryTopics(first:12) {nodes {topic {name}}}
+      readme: object(expression:"HEAD:README.md") {... on Blob {text}}
+      settings: object(expression:"HEAD:portfolio.json") {... on Blob {text}}
+      manifest: object(expression:"HEAD:package.json") {... on Blob {text}}
+    }}}
     repositories(first:100,after:$after,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:PUSHED_AT,direction:DESC}) {
       nodes {...Card} pageInfo {hasNextPage endCursor}
     }
@@ -34,7 +45,7 @@ export async function githubProfile(profile: string) {
   do {
     const args = ['api','graphql','-f',`query=${query}`,'-f',`login=${login}`,'-F',`first=${!cursor}`];
     if (cursor) args.push('-f', `after=${cursor}`);
-    const { stdout } = await promisify(execFile)('gh',args,{timeout:30000});
+    const { stdout } = await promisify(execFile)('gh',args,{timeout:30000,maxBuffer:16*1024*1024});
     const {data,errors} = JSON.parse(stdout);
     if (errors?.length || !data?.user) throw new Error('Incomplete GitHub response');
     const user: Profile = data.user;

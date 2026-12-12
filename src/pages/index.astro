@@ -10,9 +10,11 @@ import Footer from "../components/Footer.astro";
 import Tools from "../components/Tools.astro";
 import Activity from "../components/Activity.astro";
 import { siteConfig } from "../config";
+import { loadPortfolio } from '../portfolio';
 import "../styles/global.css";
 
 const siteUrl = "https://str4t-coder.github.io/Portfolio/";
+const {projects,days,repos} = await loadPortfolio();
 ---
 
 <!doctype html>
@@ -52,14 +54,14 @@ const siteUrl = "https://str4t-coder.github.io/Portfolio/";
     >
       Skip to content
     </a>
-    <Header />
+    <Header projects={projects} />
     <main id="main">
       <Hero />
       <Tools />
-      <Projects />
-      <Activity />
+      <Projects projects={projects} />
+      <Activity days={days} repos={repos} />
       <About />
-      <Skills />
+      <Skills projects={projects} />
       <Leadership />
     </main>
     <Footer />

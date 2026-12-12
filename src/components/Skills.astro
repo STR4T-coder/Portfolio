@@ -1,5 +1,8 @@
 ---
 import { siteConfig } from '../config';
+import type { Project } from '../portfolio';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
 ---
 <section id="skills" class="scroll-mt-24 border-t border-line">
   <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
@@ -11,7 +14,7 @@ import { siteConfig } from '../config';
           <dt class="font-semibold">{group.label}</dt>
           <dd class="text-ink/75">{group.items.join(', ')}</dd>
           <dd class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--accent)]">
-            {siteConfig.projects.map((p,i) => {
+            {projects.map((p,i) => {
               const shared = p.stack.filter(item => group.items.includes(item));
               return shared.length > 0 && <a class="underline underline-offset-4" href={`#project-${i+1}`} title={shared.join(', ')}>{p.name} ↑<span class="sr-only">: {shared.join(', ')}</span></a>;
             })}

@@ -67,6 +67,7 @@ export const siteConfig = {
   ],
   projects: [
     {
+      manual: true,
       name: "Atenza",
       simulation: {
         title: "Offline check-in · Simulation",
@@ -92,6 +93,7 @@ export const siteConfig = {
     },
     {
       name: "BetterPalo",
+      preview: '/services/cedula/',
       subtitle: "Community public-service portal",
       role: "Team of 5",
       description:
@@ -114,6 +116,8 @@ export const siteConfig = {
     },
     {
       name: "BidPilot Labs",
+      preview: '/app/',
+      mockData: true,
       subtitle: "Bid-preparation prototype",
       role: "Solo project",
       description:
@@ -135,6 +139,12 @@ export const siteConfig = {
       ],
     },
   ],
+  sync: {
+    skip: ['STR4T-coder/STR4T-coder','STR4T-coder/Portfolio'],
+    pinned: 'Pinned project', code: 'Repository', live: 'Live site', demo: 'Demo',
+    mock: 'Mock data', fallback: 'Explore the source code and documentation on GitHub.',
+    alt: 'Website preview',
+  },
   leadership: {
     role: "Vice President",
     organization:

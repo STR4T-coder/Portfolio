@@ -1,12 +1,9 @@
 ---
-import { calendar, githubProfile } from '../activity';
+import type { Snapshot } from '../portfolio';
 import { siteConfig } from '../config';
 const { activity, social } = siteConfig;
-const {days, repos} = await githubProfile(social.github).catch(async error => {
-  if (process.env.GITHUB_ACTIONS) throw error;
-  console.warn('GitHub profile unavailable locally. Using the public calendar.');
-  return {days: await calendar(social.github).catch(()=>[]), repos: []};
-});
+type Props = Pick<Snapshot,'days'|'repos'>;
+const {days,repos} = Astro.props;
 const total = days.reduce((sum,d) => sum + d.count, 0);
 const offset = days.length ? new Date(days[0].date).getUTCDay() : 0;
 const weeks = Math.ceil((days.length+offset)/7);
